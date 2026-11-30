@@ -25,6 +25,7 @@ import { localizePath, type Locale } from "@/config/i18n";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
 import { useFeatureFlags } from "@/hooks/useFeatureFlags";
 import { Reveal } from "@/components/ui/MotionPrimitives";
+import { m } from "motion/react";
 import s from "./sections.module.scss";
 
 interface WhyAndPainSectionProps {
@@ -157,10 +158,19 @@ export function WhyAndPainSection({
                 const isTurnDown = n === 3 || n === 6;
 
                 return (
-                  <div
+                  <m.div
                     key={n}
                     className={s.snakeNode}
+                    data-theme-surface="snake-node"
                     style={{ "--snake-order": SNAKE_DESKTOP_ORDER[n] ?? n } as React.CSSProperties}
+                    initial={{ opacity: 0, y: 20, scale: 0.96 }}
+                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{
+                      duration: 0.45,
+                      delay: (n - 1) * 0.075,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
                   >
                     <div className={s.snakeCircle}>{n}</div>
                     <p className={s.snakeText}>{step.h}</p>
@@ -180,7 +190,7 @@ export function WhyAndPainSection({
                         <ArrowDown size={18} />
                       </span>
                     )}
-                  </div>
+                  </m.div>
                 );
               })}
             </div>

@@ -17,7 +17,12 @@ interface DevDemoPanelProps {
 
 const TOGGLE_ITEMS: Array<{ key: keyof FeatureFlags; label: string }> = [
   { key: "backgroundGlow", label: "Свечение под курсором" },
+  { key: "backgroundScrollsWithPage", label: "Фон листается со страницей" },
   { key: "showEyebrowBadges", label: "Теги над заголовками" },
+  { key: "naturalHeadingSizes", label: "Современные размеры заголовков" },
+  { key: "heroFocusMode", label: "Центрировать 1-й блок (Hero)" },
+  { key: "classicAccentLines", label: "Зелёные линии слева (старый стиль)" },
+  { key: "floatingContactCompact", label: "Кнопка связи: только иконка" },
   { key: "showServiceAiChatbots", label: "Блок: AI Чат-боты" },
   { key: "showServiceAiAnalytics", label: "Блок: AI Мовная аналитика" },
   { key: "showServiceLms", label: "Блок: LMS и Адаптация" },
@@ -63,9 +68,12 @@ export function DevDemoPanel({ enabled }: DevDemoPanelProps) {
     setFlag("visualTheme", theme);
     if (theme === "classic") {
       setFlag("showEyebrowBadges", false);
+      setFlag("naturalHeadingSizes", false);
+      setFlag("classicAccentLines", false);
       setFlag("wayLayout", "snake");
     } else {
       setFlag("showEyebrowBadges", true);
+      setFlag("naturalHeadingSizes", true);
       setFlag("wayLayout", "cards");
     }
   }

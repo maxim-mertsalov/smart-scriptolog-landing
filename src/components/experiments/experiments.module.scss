@@ -47,27 +47,28 @@
 
 .caseCard {
   padding: 26px;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-rows: auto auto 1fr 1fr;
   gap: 14px;
   height: 100%;
 }
 
 .caseTop {
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
 }
 
 .caseMetric {
-  font-size: 24px;
+  font-size: clamp(20px, 2vw, 23px);
   font-weight: 800;
   color: #4ade80;
+  line-height: 1.2;
 }
 
 .casePeriod {
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--text-muted);
   font-weight: 600;
 }
@@ -328,4 +329,12 @@
       display: none;
     }
   }
+}
+
+.compactFab {
+  width: 54px !important;
+  height: 54px !important;
+  padding: 0 !important;
+  justify-content: center;
+  border-radius: 50% !important;
 }

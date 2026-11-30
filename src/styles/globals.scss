@@ -34,6 +34,7 @@ html {
   color: var(--text-primary);
   font-size: 16px;
   overflow-x: clip;
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -48,7 +49,7 @@ body {
 
 main {
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
 
 a {
@@ -235,7 +236,7 @@ img {
   [data-theme-surface="frame"] {
     background: transparent !important;
     border: none !important;
-    border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
     border-radius: 0 !important;
     box-shadow: none !important;
     padding-inline: 0 !important;
@@ -244,8 +245,13 @@ img {
   [data-theme-surface="subcard"] {
     background: transparent !important;
     border: none !important;
-    border-left: 2px solid rgba(46, 168, 95, 0.55) !important;
     border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  [data-theme-surface="snake-node"] {
+    background: transparent !important;
+    border: none !important;
     box-shadow: none !important;
   }
 
@@ -253,6 +259,43 @@ img {
     background: rgba(8, 18, 44, 0.4) !important;
     border: 1px solid rgba(255, 255, 255, 0.1) !important;
     box-shadow: none !important;
+  }
+}
+
+/* Optional emerald left accent lines (controllable everywhere via `classicAccentLines`) */
+[data-classic-lines="true"] {
+  [data-theme-surface="subcard"] {
+    border-left: 2px solid rgba(46, 168, 95, 0.6) !important;
+    border-radius: 0 12px 12px 0 !important;
+  }
+}
+
+/* Classic Heading Sizes (matches original site: H1/H2 = 30px, H3 = 22px, H4 = 18px) */
+[data-heading-scale="classic"] {
+  h1,
+  h2 {
+    font-size: 30px !important;
+    line-height: 1.28 !important;
+  }
+  h3 {
+    font-size: 22px !important;
+    line-height: 1.32 !important;
+  }
+  h4 {
+    font-size: 18px !important;
+  }
+}
+
+/* Hero Focus Mode (adds generous balanced vertical breathing room on homepage Hero) */
+[data-hero-focus="true"] [data-section="hero"] {
+  min-height: calc(82dvh - var(--header-height));
+  display: flex;
+  align-items: center;
+  padding-block: 108px !important;
+
+  @media (max-width: 768px) {
+    min-height: auto;
+    padding-block: 72px !important;
   }
 }
 

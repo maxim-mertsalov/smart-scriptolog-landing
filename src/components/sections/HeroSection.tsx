@@ -14,7 +14,7 @@ interface HeroSectionProps {
 
 export function HeroSection({ lang, t }: HeroSectionProps) {
   return (
-    <section className={s.hero}>
+    <section className={s.hero} data-section="hero">
       <div className="container">
         <div className={s.heroGrid}>
           <div className={s.heroContent}>

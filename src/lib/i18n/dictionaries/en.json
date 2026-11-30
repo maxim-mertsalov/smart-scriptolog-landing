@@ -1,0 +1,523 @@
+{
+  "metadata": {
+    "description": "Turnkey sales systematization: custom Smart Scripts, AI Chatbots & Agents, AI Speech Analytics, Corporate LMS Onboarding, and Sales Team Training.",
+    "keywords": "sales scripts, sales automation, AI chatbot, AI speech analytics, conversion optimization, sales department consulting, CRM, corporate LMS, Smart Scriptolog",
+    "pages": {
+      "home": {
+        "title": "Smart Scriptolog — Turnkey Business Systematization: From Scripts to AI Services",
+        "description": "Replace operational chaos with a predictable sales engine using Smart Scripts, AI Chatbots, AI Speech Analytics, LMS onboarding, and executive sales training."
+      },
+      "blog": {
+        "title": "Blog — Smart Scriptolog",
+        "description": "Actionable playbooks on sales scripts, AI automation, speech analytics, and scalable B2B sales management."
+      },
+      "reviews": {
+        "title": "Client Reviews — Smart Scriptolog",
+        "description": "Verified testimonials, letters of appreciation, and real client stories from teams transformed by Smart Scriptolog."
+      },
+      "consultation": {
+        "title": "Free Consultation — Smart Scriptolog",
+        "description": "Fill out a quick 2-minute brief to receive a free call audit and tailored revenue growth roadmap."
+      },
+      "thanks": {
+        "title": "Thank You — Smart Scriptolog",
+        "description": "Your request has been received. Our team will get back to you shortly."
+      },
+      "privacy": {
+        "title": "Privacy Policy — Smart Scriptolog",
+        "description": "Privacy policy and personal data protection notice for Smart Scriptolog."
+      },
+      "terms": {
+        "title": "Terms of Service — Smart Scriptolog",
+        "description": "Public offer agreement for consulting and AI systematization services by Smart Scriptolog."
+      }
+    }
+  },
+  "header": {
+    "navLinks": [
+      { "title": "Why Us", "link": "#whywe" },
+      { "title": "Services", "link": "#services" },
+      { "title": "Pricing", "link": "#price" },
+      { "title": "Reviews", "link": "/reviews" },
+      { "title": "Blog", "link": "/blog" },
+      { "title": "Contacts", "link": "#contacts" }
+    ],
+    "cta": "Free Call Audit",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "intro": {
+    "badge": "Smart Scriptolog · B2B & AI Systematization",
+    "h1": "Turnkey Business Systematization: From Scripts to AI Services",
+    "p1": "Partnering with growth-focused companies",
+    "p2": "We replace chaotic daily routines with a scalable revenue engine through AI integration, Smart Scripts, AI Chatbots, AI Speech Analytics, and high-impact sales training.",
+    "btn": "Free Consultation",
+    "sbtn": "Watch Video"
+  },
+  "clientLogos": {
+    "label": "Trusted by ambitious sales teams and brands"
+  },
+  "why": {
+    "h1": "Who Needs Sales Scripts & AI Systematization",
+    "desc": "Upgrade your sales performance with proven systems",
+    "btn": "Free Consultation",
+    "cards": [
+      {
+        "id": 0,
+        "h": "Trade & Manufacturing (B2B/B2C)",
+        "p": "Structured product/service sales and stronger long-term partner relationships",
+        "icon": "/why/i1.svg"
+      },
+      {
+        "id": 1,
+        "h": "E-Commerce & Online Stores",
+        "p": "High-speed conversion across messengers, AI chatbots, phone calls, and dropshipping",
+        "icon": "/why/i2.svg"
+      },
+      {
+        "id": 2,
+        "h": "Call Centers",
+        "p": "Expert outbound & inbound sales engineered for global scalability",
+        "icon": "/why/i3.svg"
+      },
+      {
+        "id": 3,
+        "h": "Financial Sector (Banks / Insurance / FinTech)",
+        "p": "Compliant, high-trust sales of financial services across B2B and B2C markets",
+        "icon": "/why/i4.svg"
+      }
+    ]
+  },
+  "whywe": {
+    "h": "If Inside Your Company",
+    "cards": [
+      { "id": 0, "h": "Sales stall and reps struggle to handle buyer objections", "icon": "/whywe/i1.svg" },
+      { "id": 1, "h": "Managers improvise smoothly yet still face frequent rejections", "icon": "/whywe/i2.svg" },
+      { "id": 2, "h": "High call volume delivers too few booked meetings and closed deals", "icon": "/whywe/i3.svg" },
+      { "id": 3, "h": "Prospects hang up within the first 30 seconds of a call", "icon": "/whywe/i4.svg" },
+      { "id": 4, "h": "Marketing brings leads, but sales reps silently drain the pipeline", "icon": "/whywe/i5.svg" },
+      { "id": 5, "h": "New hires take months to close their first consistent deals", "icon": "/whywe/i6.svg" },
+      { "id": 6, "h": "Conversion rates and KPI attainment stay below target", "icon": "/whywe/i7.svg" },
+      { "id": 7, "h": "Low rep discipline, activity levels, and closing motivation", "icon": "/whywe/i8.svg" }
+    ]
+  },
+  "way": {
+    "h1": "Client Journey",
+    "subtitle": "A transparent roadmap from initial audit to measurable revenue lift",
+    "steps": [
+      { "id": 1, "h": "Discovery call — aligning on your business model and core bottlenecks" },
+      { "id": 2, "h": "Quick 3-minute diagnostic brief to map current metrics and channels" },
+      { "id": 3, "h": "Live audit of managers' calls and chats with actionable feedback" },
+      { "id": 4, "h": "Free growth-point diagnostics + complimentary call evaluation checklist" },
+      { "id": 5, "h": "Scope alignment, clear KPI roadmap, and service agreement" },
+      { "id": 6, "h": "Development of custom Smart Scripts and AI sales modules" },
+      { "id": 7, "h": "Live CRM integration, real-world field testing, and team onboarding" },
+      { "id": 8, "h": "Post-launch coaching, call reviews, and iterative script tuning" },
+      { "id": 9, "h": "Project handover with full playbooks, SOPs, and performance benchmarks" }
+    ]
+  },
+  "whyelems": [
+    {
+      "h": "How We Help You Scale",
+      "img": "/whyweelem/6.jpg",
+      "list": [
+        "Comprehensive audit and skills testing of your sales managers",
+        "Diagnostic stress-testing of existing scripts to pinpoint leaks",
+        "Mapping product strengths and immediate conversion levers",
+        "Building custom high-converting sales scripts from scratch",
+        "Hands-on staff training, workshops, and role-play coaching",
+        "Building or restructuring a scalable sales department",
+        "Accelerating new-hire ramp-up and team-wide KPI consistency"
+      ]
+    },
+    {
+      "h": "Why Companies Choose Us",
+      "img": "/whyweelem/3.jpg",
+      "list": [
+        "Free initial call audit scored against a proven checklist",
+        "Deep sales department diagnostics with a prioritized action plan",
+        "Hundreds of verified cases across B2B, FinTech, and e-commerce",
+        "Full-channel scripts: cold, warm, inbound, messengers, and meetings",
+        "Fast response during business hours and continuous post-launch support",
+        "Double result guarantee — up to +30% sales lift when following the playbook"
+      ]
+    },
+    {
+      "h": "Core Service Pillars",
+      "img": "/whyweelem/2.jpg",
+      "list": [
+        "Custom Smart Scripts, speech modules, and neural AI Chatbots",
+        "Employee onboarding frameworks and corporate LMS Knowledge Bases",
+        "Business process systematization (BPMN workflows, SOPs, KPI dashboards)",
+        "AI call transcription, automated speech analytics, and AI sales trainer",
+        "Executive coaching, corporate workshops, seminars, and masterclasses"
+      ]
+    }
+  ],
+  "portfolio": {
+    "h1": "Quality Backed by Proven Numbers",
+    "name": "Roman Slepintsev",
+    "desk": "CEO & Founder, Business Consultant, Lead Scriptologist",
+    "p1": "I help turn chaotic sales into a predictable revenue system!",
+    "p2": "With 10+ years in sales and 5+ years training corporate teams, I design and implement high-converting Smart Scripts and AI tools that directly drive measurable business growth.",
+    "btn": "Watch Intro Video"
+  },
+  "newServices": {
+    "sectionBadge": "Full-Stack Solutions",
+    "demoPlaceholderNote": "Demo walkthrough is being finalized. Leave your contact and we will send it directly to you in Telegram!",
+    "orderBtn": "Order Solution",
+    "calcBtn": "Request Estimate",
+    "demoBtn": "Details / Demo",
+    "aiChatbots": {
+      "eyebrow": "SOLUTION 01",
+      "title": "AI Chatbots & AI Agents",
+      "subtitle": "Automate 24/7 customer communication across messengers with neural AI agents",
+      "videoCta": "Watch AI Chatbot Demo Walkthrough",
+      "fromPrefix": "from",
+      "capabilitiesTitle": "Capabilities",
+      "resultLabel": "Outcome",
+      "tiers": [
+        {
+          "id": "standard",
+          "badge": "STANDARD",
+          "priceKey": "aiChatbotStandard",
+          "headline": "Intelligent Neural AI Chatbot",
+          "description": "Automates everyday conversations, delivers accurate text replies, and asks smart qualifying questions.",
+          "features": [
+            "Messenger integration (Telegram, Viber, Instagram, Facebook)",
+            "Neural model tuning for your specific business goals",
+            "Optimal balance of cost and performance",
+            "Custom refinement and testing on real customer threads"
+          ],
+          "result": "Automated communication and significant time savings for your team"
+        },
+        {
+          "id": "profi",
+          "badge": "PROFI",
+          "featured": true,
+          "priceKey": "aiChatbotProfi",
+          "headline": "Advanced AI Agent with Knowledge Ecosystem",
+          "description": "Handles complex scenarios with text, visuals, and links powered by your full business knowledge base.",
+          "features": [
+            "Custom sales funnel engineered specifically for your offer",
+            "Integrated Knowledge Base (pricing, catalog, FAQ, objection handling)",
+            "Omnichannel messenger and CRM integration",
+            "Graceful handling of non-standard customer inquiries",
+            "Fine-tuned optimization for peak lead-to-sale conversion"
+          ],
+          "result": "End-to-end sales & support automation tailored to your brand"
+        }
+      ]
+    },
+    "aiAnalytics": {
+      "eyebrow": "SOLUTION 02",
+      "title": "AI Transcription + AI Speech Analytics",
+      "subtitle": "Monitor 100% of calls and chats automatically without manual listening",
+      "leftTitle": "What We Implement",
+      "rightTitle": "Key Business Impact",
+      "priceNote": "Pricing depends on seat count and monthly speech analytics volume (minutes/hours)",
+      "items": [
+        {
+          "id": "smart-scripts",
+          "linkKey": "aiSmartScripts",
+          "title": "AI-Powered Smart Scripts",
+          "description": "Automate sales workflows and raise rep consistency with intelligent algorithmic guidance"
+        },
+        {
+          "id": "transcription",
+          "linkKey": "aiTranscription",
+          "title": "AI Call Transcription & Speech Analytics",
+          "description": "AI audits every call against your custom checklist, scores dialogue quality, and tracks KPI conversion"
+        },
+        {
+          "id": "trainer",
+          "linkKey": "aiTrainer",
+          "title": "AI Sales Trainer",
+          "description": "Interactive phone role-play across difficulty tiers with objection drills and instant AI coaching feedback"
+        },
+        {
+          "id": "deep-analysis",
+          "linkKey": "aiDeepAnalysis",
+          "title": "Deep Molecular Conversation Analysis",
+          "description": "Granular KPI breakdown across phone calls, chats, Zoom, Google Meet, live meetings, and pitch presentations"
+        }
+      ],
+      "benefits": [
+        { "metric": "+25%", "title": "Customer Satisfaction", "desc": "Eliminating friction and communication gaps" },
+        { "metric": "+20%", "title": "Sales Conversion", "desc": "Targeted coaching for every individual rep" },
+        { "metric": "+15%", "title": "Average Deal Size", "desc": "Stronger value framing and structured upsells" },
+        { "metric": "+30%", "title": "Sales Revenue", "desc": "Compounding gains across the entire customer journey" }
+      ]
+    },
+    "lms": {
+      "eyebrow": "SOLUTION 03",
+      "title": "Onboarding System & Knowledge Base | LMS",
+      "subtitle": "Scale your team without chaos or over-reliance on star individuals",
+      "processTitle": "Development Process",
+      "resultsTitle": "Business Outcomes",
+      "priceNote": "Pricing and timeline are estimated individually based on company scope",
+      "steps": [
+        {
+          "num": "01",
+          "title": "Personalized Onboarding Program",
+          "description": "For both new hires and current staff — accelerates ramp-up by 2X for fast, confident quota attainment."
+        },
+        {
+          "num": "02",
+          "title": "Corporate Knowledge Base | LMS",
+          "description": "Structured LMS hub containing playbooks, SOPs, BPMN business processes, CRM guides, checklists, videos, and FAQs."
+        },
+        {
+          "num": "03",
+          "title": "Automated Training Workflows",
+          "description": "Process systematization paired with internal chatbots for continuous learning, quick lookup, and team support."
+        }
+      ],
+      "results": [
+        { "title": "2X Faster Employee Onboarding", "desc": "New reps reach full productivity in half the usual time" },
+        { "title": "Higher Team Consistency", "desc": "Unified quality standards across every manager and shift" },
+        { "title": "Process Clarity & Scalability", "desc": "Your company is ready to grow rapidly without losing quality" }
+      ]
+    },
+    "training": {
+      "eyebrow": "SOLUTION 04",
+      "title": "Sales Performance Training",
+      "subtitle": "Hands-on coaching and group workshops built around your real deals",
+      "consultTitle": "1-on-1 Consultation + Audit",
+      "perHour": "/ hour",
+      "consultDesc": "Focused coaching, live dialogue breakdowns, mentorship, Hard & Soft Skills upgrades, and practical drills of modern closing techniques.",
+      "topicsCta": "Explore Training Topics",
+      "packages": [
+        { "id": "on4", "priceKey": "trainingOnline4h", "duration": "4 hours / online", "desc": "Interactive online group workshop with practical tool drills" },
+        { "id": "off4", "priceKey": "trainingOffline4h", "duration": "4 hours / offline", "desc": "In-person group workshop with live role-playing and instant feedback" },
+        { "id": "on8", "priceKey": "trainingOnline8h", "duration": "8 hours / online", "desc": "Extended deep-dive online training program for your sales team" },
+        { "id": "off8", "priceKey": "trainingOffline8h", "duration": "8 hours / offline", "desc": "Full-day intensive offline corporate training session" }
+      ],
+      "goalsTitle": "Training Goals",
+      "goals": [
+        "Raise individual specialist performance",
+        "Increase lead-to-close conversion",
+        "Implement systematic upsells & cross-sells",
+        "Develop Hard & Soft Skills across the team"
+      ],
+      "processTitle": "How It Works",
+      "process": [
+        "Aligning on weak spots and key business goals",
+        "Designing a custom program for your exact niche",
+        "Delivering the workshop, coaching, or masterclass",
+        "Practicing tools live on real client objections"
+      ],
+      "result": "Unlocked growth levers and sustained lift in team sales performance"
+    }
+  },
+  "pricing": {
+    "h1": "Sales Script Tariff Packages",
+    "p": "Choose the right implementation tier for your sales team",
+    "btn": "Order Package",
+    "markBest": "Best Choice",
+    "includedLabel": "Included",
+    "notIncludedLabel": "Available in higher tiers"
+  },
+  "cases": {
+    "eyebrow": "CLIENT CASE STUDIES",
+    "title": "Measurable Before & After Results",
+    "subtitle": "How systematized scripts and AI impact real revenue",
+    "beforeLabel": "Before",
+    "afterLabel": "After",
+    "items": [
+      {
+        "niche": "FinTech & Call Center",
+        "metric": "+24% Conversion",
+        "period": "in 6 weeks",
+        "before": "Reps improvised every call, prospects dropped off in 30 seconds, and 40% of leads had no clear follow-up.",
+        "after": "Modular scripts + QA checklist deployed. Target conversion jumped 24% and new-hire ramp time dropped by 50%."
+      },
+      {
+        "niche": "B2B Distribution & Manufacturing",
+        "metric": "+18% Avg. Deal",
+        "period": "in 1 month",
+        "before": "No upsell playbook or unified price defense. Reps routinely gave unnecessary discounts.",
+        "after": "Objection tree + AI call analytics launched. Discounting stopped and average deal value increased by 18%."
+      },
+      {
+        "niche": "E-Commerce & Messengers",
+        "metric": "2 min Response",
+        "period": "24/7 AI Automation",
+        "before": "Instagram and Telegram inquiries waited 1–3 hours for a reply, losing hot buyers to faster competitors.",
+        "after": "PROFI AI Chatbot with full knowledge base launched. 75% of leads auto-qualified in 60 seconds; sales rose 27%."
+      }
+    ]
+  },
+  "roi": {
+    "eyebrow": "REVENUE POTENTIAL CALCULATOR",
+    "title": "How Much Revenue Is Your Sales Team Leaving on the Table?",
+    "subtitle": "Estimate your monthly upside from a conservative +20% relative lift in sales conversion",
+    "managersLabel": "Sales Managers",
+    "leadsLabel": "Monthly Leads per Manager",
+    "checkLabel": "Average Deal ($)",
+    "conversionLabel": "Current Conversion (%)",
+    "currentRevenue": "Current Monthly Revenue",
+    "potentialGain": "Monthly Upside (+20% Conversion)",
+    "yearlyGain": "Projected Annual Upside",
+    "cta": "Claim Your Free Audit Roadmap"
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Common Questions Before Getting Started",
+    "items": [
+      {
+        "q": "Will Smart Scripts and AI tools fit our specific industry?",
+        "a": "Yes. We never sell generic templates — every engagement begins with auditing your actual calls, chats, product value, and buyer persona across B2B, B2C, SaaS, finance, e-commerce, or manufacturing."
+      },
+      {
+        "q": "How long does implementation take?",
+        "a": "Custom sales scripts and live testing typically take 7–14 days. AI Chatbots and AI Speech Analytics roll out in 1–3 weeks depending on CRM integrations."
+      },
+      {
+        "q": "What if our managers resist using scripts?",
+        "a": "We build flexible, conversational modules rather than robotic text, test them live, train the team, and connect AI call QA — team adoption clicks within the first week."
+      },
+      {
+        "q": "How does your double result guarantee work?",
+        "a": "We provide unlimited refinements during the testing period and post-launch coaching to help your team achieve up to +30% KPI growth when following the playbook."
+      },
+      {
+        "q": "Which CRMs and messengers do you integrate with?",
+        "a": "We integrate with HubSpot, Pipedrive, KeyCRM, Zoho, SalesDrive, Bitrix24, and custom CRMs via API/webhooks, plus Telegram, Viber, Instagram, Facebook, and VoIP telephony."
+      }
+    ]
+  },
+  "reviews": {
+    "h1": "What Our Clients Say",
+    "subtitle": "Verified reviews, letters of appreciation, and real transformation stories",
+    "btn": "All Reviews",
+    "leaveReviewBtn": "Leave a Review",
+    "filterAll": "All",
+    "filterText": "Text Reviews",
+    "filterGallery": "Screenshots & Letters",
+    "photosCount": "photos",
+    "formTitle": "Share Your Experience",
+    "formSubtitle": "Your review will appear on the site right after quick moderation",
+    "nameLabel": "Your Name *",
+    "namePlaceholder": "Alex Carter",
+    "companyLabel": "Company / Niche",
+    "companyPlaceholder": "Company name",
+    "roleLabel": "Role",
+    "rolePlaceholder": "Head of Sales",
+    "serviceLabel": "Service Used",
+    "ratingLabel": "Your Rating",
+    "textLabel": "Review Text *",
+    "textPlaceholder": "Share your challenge, experience, and achieved results...",
+    "submitBtn": "Submit Review",
+    "submitting": "Submitting...",
+    "successTitle": "Thank You for Your Review!",
+    "successDesc": "We have received your review and will publish it shortly after verification."
+  },
+  "blog": {
+    "h1": "Our Blog",
+    "desc": "Practical insights on sales systems, Smart Scripts, and AI business automation",
+    "datetext": "Updated",
+    "minRead": "min read",
+    "btn": "More Articles",
+    "back": "All Articles",
+    "searchPlaceholder": "Search articles...",
+    "allCategories": "All Topics",
+    "emptyState": "No articles matched your search yet.",
+    "tocTitle": "Table of Contents",
+    "authorTitle": "Written by",
+    "relatedTitle": "Related Articles",
+    "prevPage": "Previous",
+    "nextPage": "Next",
+    "ctaTitle": "Ready to Implement This in Your Sales Team?",
+    "ctaDesc": "Book a free audit of one manager call — we'll pinpoint exact conversion leaks and growth opportunities.",
+    "ctaBtn": "Get Free Call Audit"
+  },
+  "slogan": {
+    "h1": "Remember: while you are thinking, others are acting — while you are doubting, others are earning!",
+    "btn": "Leave a Request"
+  },
+  "contacts": {
+    "h1": "Contact Us",
+    "subtitle": "Fast replies during business hours via your preferred messenger or phone"
+  },
+  "footer": {
+    "footerCopy": "All rights reserved",
+    "footerH1": "Useful Links",
+    "footerH2": "Follow Us",
+    "links": [
+      { "h": "Blog", "l": "/blog" },
+      { "h": "Client Reviews", "l": "/reviews" },
+      { "h": "Privacy Policy", "l": "/privacy" },
+      { "h": "Terms of Service", "l": "/terms" }
+    ]
+  },
+  "consultation": {
+    "h1": "Free Consultation",
+    "subtitle": "Complete this quick 2-minute brief so we can prepare tailored recommendations before we talk.",
+    "btn": "Submit Request",
+    "submitting": "Submitting...",
+    "back": "Back to Home",
+    "otherPlaceholder": "Other...",
+    "questions": {
+      "name": { "label": "Your Name *", "placeholder": "Alex" },
+      "phone": { "label": "Phone Number or Telegram *", "placeholder": "+380 (96) 000 00 00" },
+      "idea": { "label": "About Your Business / Niche", "placeholder": "Describe your product, sales channels, or primary goal..." },
+      "tasks": {
+        "label": "Which challenges do you want to solve first?",
+        "options": [
+          "Increase sales and conversion",
+          "Systematize business processes / LMS",
+          "Implement Smart Sales Scripts",
+          "Launch an AI Chatbot / AI Agent",
+          "Deploy AI Call Speech Analytics",
+          "Reduce rep turnover & speed up onboarding",
+          "Run team training, workshops, or sales audit"
+        ]
+      },
+      "tools": {
+        "label": "Which tools do you currently use?",
+        "options": [
+          "CRM System",
+          "Excel / Google Docs",
+          "VoIP Telephony",
+          "Sales Scripts / Speech Modules",
+          "Regular Stand-ups & Call Reviews",
+          "Corporate Training & Coaching"
+        ]
+      },
+      "score": {
+        "label": "How would you rate your sales team's current efficiency (1 to 10)?",
+        "suffix": "pts"
+      },
+      "time": {
+        "label": "Best time & channel to reach you?",
+        "placeholder": "e.g., Tomorrow 11:00–14:00 (Telegram)"
+      }
+    }
+  },
+  "modal": {
+    "h3": "Leave a Request",
+    "desc": "Share your contact details and we will reach out shortly to discuss your goals.",
+    "btn": "Send",
+    "submitting": "Sending...",
+    "thanksH": "Thank You for Your Request!",
+    "thanksP": "We have received your inquiry and our specialist will contact you shortly.",
+    "nameLabel": "Your Name *",
+    "namePlaceholder": "Alex",
+    "phoneLabel": "Phone or @Telegram *",
+    "phonePlaceholder": "+380 (96) 000 00 00"
+  },
+  "thanks": {
+    "thanksH": "Thank You for Your Request!",
+    "thanksP": "We have received your inquiry and our specialist will contact you shortly.",
+    "back": "Return to Home"
+  },
+  "notFound": {
+    "title": "Page Not Found",
+    "desc": "The page you are looking for may have moved or no longer exists.",
+    "btn": "Return to Home"
+  },
+  "floatingTelegram": {
+    "label": "Chat on Telegram"
+  }
+}

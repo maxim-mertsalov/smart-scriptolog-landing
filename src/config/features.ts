@@ -12,6 +12,8 @@ export interface FeatureFlags {
   naturalHeadingSizes: boolean;
   /** Add generous top & bottom focus padding to the Hero block on homepage */
   heroFocusMode: boolean;
+  /** Hide the Hero photo on mobile viewports (<960px) */
+  hideHeroImageOnMobile: boolean;
   /** Toggle green vertical left accent lines in Classic visual mode */
   classicAccentLines: boolean;
   /** Client journey layout: modern 3x3 cards vs classic S-curve snake */
@@ -51,6 +53,7 @@ export const DEFAULT_FEATURE_FLAGS: FeatureFlags = {
   showEyebrowBadges: true,
   naturalHeadingSizes: true,
   heroFocusMode: false,
+  hideHeroImageOnMobile: false,
   classicAccentLines: false,
   wayLayout: "cards",
   backgroundMode: "network",

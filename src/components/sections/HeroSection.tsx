@@ -34,7 +34,7 @@ export function HeroSection({ lang, t }: HeroSectionProps) {
             </div>
           </div>
 
-          <div className={s.heroVisual}>
+          <div className={s.heroVisual} data-hero-visual="true">
             <Image
               src="/whyweelem/7.jpg"
               alt={t.h1}

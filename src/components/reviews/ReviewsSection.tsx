@@ -142,11 +142,16 @@ export function ReviewsSection({
                       )}
                     </div>
                     {typeof review.rating === "number" && (
-                      <div className={s.stars} aria-label={`${review.rating} / 5`}>
+                      <div
+                        className={s.stars}
+                        role="img"
+                        aria-label={`${review.rating} / 5`}
+                      >
                         {Array.from({ length: 5 }).map((_, starIdx) => (
                           <Star
                             key={starIdx}
                             size={15}
+                            aria-hidden="true"
                             fill={starIdx < review.rating! ? "#facc15" : "none"}
                             stroke={starIdx < review.rating! ? "#facc15" : "#475569"}
                           />
@@ -367,6 +372,8 @@ export function ReviewsSection({
 
               {isError && errorMessage && (
                 <div
+                  role="alert"
+                  aria-live="polite"
                   style={{
                     display: "flex",
                     alignItems: "center",
@@ -378,7 +385,7 @@ export function ReviewsSection({
                     fontSize: "13px",
                   }}
                 >
-                  <AlertCircle size={16} />
+                  <AlertCircle size={16} aria-hidden="true" />
                   <span>{errorMessage}</span>
                 </div>
               )}

@@ -83,9 +83,18 @@ export default async function LangLayout({
         >
           <MotionProvider>
             <ThemeShell>
+              <a href="#main-content" className="skip-link">
+                {lang === "en"
+                  ? "Skip to main content"
+                  : lang === "ru"
+                    ? "Перейти к основному контенту"
+                    : "Перейти до основного контенту"}
+              </a>
               <InteractiveBackground />
               <Header lang={lang} t={d.header} />
-              <main>{children}</main>
+              <main id="main-content" tabIndex={-1}>
+                {children}
+              </main>
               <Footer lang={lang} t={d.footer} />
               <FloatingTelegram label={d.floatingTelegram.label} />
               <DevDemoPanel enabled={siteConfig.enableDevPanel} />

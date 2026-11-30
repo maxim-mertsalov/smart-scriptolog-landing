@@ -41,6 +41,7 @@ export function HeroSection({ lang, t }: HeroSectionProps) {
               width={720}
               height={540}
               priority
+              fetchPriority="high"
               sizes="(max-width: 960px) 100vw, 45vw"
             />
           </div>

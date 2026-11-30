@@ -9,17 +9,33 @@ import { siteConfig } from "@/config/site";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { buildPageMetadata } from "@/lib/seo";
 import {
+  getAllPublishedSlugsForSitemap,
   getBlogPostBySlug,
   getRelatedBlogPosts,
   getSiteSettings,
   resolveLegacyBlogId,
 } from "@/services";
 import { PortableTextRenderer } from "@/components/blog/PortableTextRenderer";
+import { ArticleToc } from "@/components/blog/ArticleToc";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SloganAndContactsSection } from "@/components/sections/SloganAndContactsSection";
 import s from "@/components/blog/blog.module.scss";
 
 export const revalidate = 300;
+
+export async function generateStaticParams() {
+  try {
+    const posts = await getAllPublishedSlugsForSitemap();
+    return posts.flatMap((post) =>
+      post.availableLocales.map((lang) => ({
+        lang,
+        slug: post.slug,
+      }))
+    );
+  } catch {
+    return [];
+  }
+}
 
 export async function generateMetadata(props: {
   params: Promise<{ lang: string; slug: string }>;
@@ -167,6 +183,7 @@ export default async function BlogArticlePage(props: {
                   width={960}
                   height={540}
                   priority
+                  fetchPriority="high"
                   sizes="(max-width: 980px) 100vw, 70vw"
                 />
               </div>
@@ -210,22 +227,8 @@ export default async function BlogArticlePage(props: {
               </div>
             </article>
 
-            {/* Sticky Table of Contents */}
-            {post.headings.length > 0 && (
-              <aside className={s.tocCard} aria-label={d.blog.tocTitle}>
-                <h3>{d.blog.tocTitle}</h3>
-                <ul>
-                  {post.headings.map((h) => (
-                    <li
-                      key={h.id}
-                      style={{ paddingLeft: h.level === 3 ? "12px" : 0 }}
-                    >
-                      <a href={`#${h.id}`}>{h.text}</a>
-                    </li>
-                  ))}
-                </ul>
-              </aside>
-            )}
+            {/* Sticky, scrollable, active-tracking Table of Contents */}
+            <ArticleToc title={d.blog.tocTitle} headings={post.headings} />
           </div>
 
           {/* Related Articles for internal linking */}

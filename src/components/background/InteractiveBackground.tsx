@@ -36,12 +36,18 @@ export function InteractiveBackground() {
     if (!ctx) return;
 
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const isTouchOnly = window.matchMedia("(pointer: coarse)").matches;
+    // Force-disable pointer hover glow & mouse tracking on touch-only mobile devices to save GPU/battery
+    const isTouchOnly =
+      window.matchMedia("(hover: none)").matches ||
+      window.matchMedia("(pointer: coarse)").matches;
+    const effectiveGlow = glowEnabled && !isTouchOnly;
 
     let width = window.innerWidth;
     let height = window.innerHeight;
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let dpr = Math.min(window.devicePixelRatio || 1, isTouchOnly ? 1.5 : 2);
     let lastScrollY = window.scrollY;
+    let lastFrameTime = 0;
+    const minFrameMs = isTouchOnly ? 33 : 0; // ~30fps on mobile touch devices for battery efficiency
 
     const pointer = {
       x: width * 0.5,
@@ -101,8 +107,10 @@ export function InteractiveBackground() {
       resizeTimer = window.setTimeout(resize, 150);
     };
 
-    window.addEventListener("pointermove", onPointerMove, { passive: true });
-    window.addEventListener("pointerleave", onPointerLeave, { passive: true });
+    if (!isTouchOnly) {
+      window.addEventListener("pointermove", onPointerMove, { passive: true });
+      window.addEventListener("pointerleave", onPointerLeave, { passive: true });
+    }
     window.addEventListener("resize", onResize, { passive: true });
 
     let rafId = 0;
@@ -119,7 +127,7 @@ export function InteractiveBackground() {
         deltaScroll = 0;
       }
 
-      if (glowEnabled && pointer.active) {
+      if (effectiveGlow && pointer.active) {
         const grad = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 260);
         grad.addColorStop(0, "rgba(46, 168, 95, 0.11)");
         grad.addColorStop(0.5, "rgba(56, 189, 248, 0.04)");
@@ -213,7 +221,7 @@ export function InteractiveBackground() {
       const influence = 210;
       const offsetY = scrollsWithPage ? -(((scrollY % spacing) + spacing) % spacing) : 0;
 
-      if (glowEnabled && pointer.active) {
+      if (effectiveGlow && pointer.active) {
         const grad = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 320);
         grad.addColorStop(0, "rgba(46, 168, 95, 0.13)");
         grad.addColorStop(0.55, "rgba(56, 189, 248, 0.05)");
@@ -261,14 +269,17 @@ export function InteractiveBackground() {
       }
     };
 
-    const renderLoop = () => {
-      if (!document.hidden) {
+    const renderLoop = (now: number) => {
+      if (!document.hidden && (minFrameMs === 0 || now - lastFrameTime >= minFrameMs)) {
+        lastFrameTime = now;
         const currentScrollY = window.scrollY;
         const deltaScroll = currentScrollY - lastScrollY;
         lastScrollY = currentScrollY;
 
-        pointer.x += (pointer.tx - pointer.x) * 0.12;
-        pointer.y += (pointer.ty - pointer.y) * 0.12;
+        if (!isTouchOnly) {
+          pointer.x += (pointer.tx - pointer.x) * 0.12;
+          pointer.y += (pointer.ty - pointer.y) * 0.12;
+        }
 
         if (mode === "network") drawNetwork(deltaScroll);
         else drawGrid(currentScrollY);

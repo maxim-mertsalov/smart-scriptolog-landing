@@ -14,6 +14,9 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Always render full SEO <head> metadata synchronously (never stream meta tags into <body>)
+  // so search engines, social previews, Lighthouse, and AI agents always see <meta name="description"> & canonical in <head>.
+  htmlLimitedBots: /.*/,
   images: {
     formats: ["image/avif", "image/webp"],
     remotePatterns: [

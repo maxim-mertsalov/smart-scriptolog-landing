@@ -1,0 +1,55 @@
+import { cache } from "react";
+import { DEFAULT_FEATURE_FLAGS, type FeatureFlags } from "@/config/features";
+import { sanityFetch } from "@/lib/cms/sanityClient";
+
+const FEATURE_FLAGS_QUERY = `*[_type == "featureFlags"][0]{
+  backgroundMode,
+  showServiceAiChatbots,
+  showServiceAiAnalytics,
+  showServiceLms,
+  showServiceTraining,
+  showHeaderCta,
+  showClientLogos,
+  showCaseStudies,
+  showFaq,
+  showFloatingTelegram,
+  showRoiCalculator,
+  enablePublicReviewForm,
+  announcementText
+}`;
+
+/**
+ * Fetches real-time feature flags managed in Sanity Studio ("Управление фичами").
+ * Revalidates immediately on webhook call (`revalidateTag("featureFlags")`) or every 60s.
+ */
+export const getFeatureFlags = cache(async (): Promise<FeatureFlags> => {
+  const remote = await sanityFetch<Partial<FeatureFlags>>(FEATURE_FLAGS_QUERY, {
+    tags: ["featureFlags"],
+    revalidate: 60,
+  });
+
+  if (!remote) {
+    return DEFAULT_FEATURE_FLAGS;
+  }
+
+  return {
+    backgroundMode: remote.backgroundMode ?? DEFAULT_FEATURE_FLAGS.backgroundMode,
+    showServiceAiChatbots:
+      remote.showServiceAiChatbots ?? DEFAULT_FEATURE_FLAGS.showServiceAiChatbots,
+    showServiceAiAnalytics:
+      remote.showServiceAiAnalytics ?? DEFAULT_FEATURE_FLAGS.showServiceAiAnalytics,
+    showServiceLms: remote.showServiceLms ?? DEFAULT_FEATURE_FLAGS.showServiceLms,
+    showServiceTraining:
+      remote.showServiceTraining ?? DEFAULT_FEATURE_FLAGS.showServiceTraining,
+    showHeaderCta: remote.showHeaderCta ?? DEFAULT_FEATURE_FLAGS.showHeaderCta,
+    showClientLogos: remote.showClientLogos ?? DEFAULT_FEATURE_FLAGS.showClientLogos,
+    showCaseStudies: remote.showCaseStudies ?? DEFAULT_FEATURE_FLAGS.showCaseStudies,
+    showFaq: remote.showFaq ?? DEFAULT_FEATURE_FLAGS.showFaq,
+    showFloatingTelegram:
+      remote.showFloatingTelegram ?? DEFAULT_FEATURE_FLAGS.showFloatingTelegram,
+    showRoiCalculator: remote.showRoiCalculator ?? DEFAULT_FEATURE_FLAGS.showRoiCalculator,
+    enablePublicReviewForm:
+      remote.enablePublicReviewForm ?? DEFAULT_FEATURE_FLAGS.enablePublicReviewForm,
+    announcementText: remote.announcementText,
+  };
+});

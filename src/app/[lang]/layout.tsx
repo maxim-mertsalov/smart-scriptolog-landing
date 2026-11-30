@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Montserrat } from "next/font/google";
+import "@fontsource-variable/montserrat";
 import { notFound } from "next/navigation";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { i18n, isValidLocale, type Locale } from "@/config/i18n";
@@ -15,13 +15,6 @@ import { FloatingTelegram } from "@/components/experiments/FloatingTelegram";
 import { DevDemoPanel } from "@/components/ui/DevDemoPanel";
 import { ThemeShell } from "@/components/ui/ThemeShell";
 import "@/styles/globals.scss";
-
-const montserrat = Montserrat({
-  subsets: ["latin", "cyrillic"],
-  weight: ["400", "500", "600", "700", "800"],
-  display: "swap",
-  variable: "--font-montserrat",
-});
 
 export const viewport: Viewport = {
   themeColor: "#030C24",
@@ -75,7 +68,7 @@ export default async function LangLayout({
   const featureFlags = await getFeatureFlags();
 
   return (
-    <html lang={lang} className={montserrat.variable}>
+    <html lang={lang}>
       <body>
         <FeatureFlagsProvider
           initialFlags={featureFlags}

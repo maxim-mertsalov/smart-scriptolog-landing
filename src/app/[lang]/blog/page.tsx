@@ -9,6 +9,7 @@ import { siteConfig } from "@/config/site";
 import { getDictionary } from "@/lib/i18n/get-dictionary";
 import { buildPageMetadata } from "@/lib/seo";
 import { getBlogPosts, getSiteSettings } from "@/services";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SloganAndContactsSection } from "@/components/sections/SloganAndContactsSection";
 import s from "@/components/blog/blog.module.scss";
 
@@ -85,7 +86,7 @@ export default async function BlogPage(props: {
       <section className="section">
         <div className="container">
           <div className="section-header">
-            <span className="eyebrow">Smart Scriptolog · Blog</span>
+            <Eyebrow>Smart Scriptolog · Blog</Eyebrow>
             <h1>{d.blog.h1}</h1>
             <p>{d.blog.desc}</p>
           </div>

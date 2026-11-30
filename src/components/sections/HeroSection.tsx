@@ -4,6 +4,7 @@ import Image from "next/image";
 import { ArrowRight, PlayCircle } from "lucide-react";
 import { localizePath, type Locale } from "@/config/i18n";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 import s from "./sections.module.scss";
 
 interface HeroSectionProps {
@@ -17,7 +18,7 @@ export function HeroSection({ lang, t }: HeroSectionProps) {
       <div className="container">
         <div className={s.heroGrid}>
           <div className={s.heroContent}>
-            <span className="eyebrow">{t.badge}</span>
+            <Eyebrow>{t.badge}</Eyebrow>
             <h1>{t.h1}</h1>
             <p className={s.heroLead}>{t.p1}</p>
             <p className={s.heroDesc}>{t.p2}</p>

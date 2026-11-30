@@ -6,6 +6,7 @@ import type { Locale } from "@/config/i18n";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
 import { useFeatureFlags } from "@/hooks/useFeatureFlags";
 import { LeadModal } from "@/components/ui/LeadModal";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/MotionPrimitives";
 import s from "./experiments.module.scss";
 
@@ -37,12 +38,12 @@ export function RoiCalculatorSection({ lang, t, modalDict }: RoiCalculatorSectio
     <section className="section" id="roi">
       <div className="container">
         <Reveal>
-          <div className={s.roiBox}>
+          <div className={s.roiBox} data-theme-surface="frame">
             <div className="section-header" style={{ marginBottom: "32px" }}>
-              <span className="eyebrow">
+              <Eyebrow>
                 <Calculator size={14} />
                 <span>{t.eyebrow}</span>
-              </span>
+              </Eyebrow>
               <h2>{t.title}</h2>
               <p>{t.subtitle}</p>
             </div>

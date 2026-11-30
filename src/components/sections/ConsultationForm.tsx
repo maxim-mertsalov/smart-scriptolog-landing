@@ -7,6 +7,7 @@ import { ArrowLeft, AlertCircle } from "lucide-react";
 import { localizePath, type Locale } from "@/config/i18n";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
 import { useLeadForm } from "@/hooks/useLeadForm";
+import { CustomSelect } from "@/components/ui/CustomSelect";
 
 interface ConsultationFormProps {
   lang: Locale;
@@ -190,17 +191,15 @@ export function ConsultationForm({ lang, t }: ConsultationFormProps) {
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "16px" }}>
             <div className="field-group">
               <label htmlFor="cons-score">{t.questions.score.label}</label>
-              <select
+              <CustomSelect
                 id="cons-score"
                 value={teamScore}
-                onChange={(e) => setTeamScore(e.target.value)}
-              >
-                {Array.from({ length: 10 }, (_, idx) => String(idx + 1)).map((n) => (
-                  <option key={n} value={n} style={{ background: "#0a1636" }}>
-                    {n} / 10 ({t.questions.score.suffix})
-                  </option>
-                ))}
-              </select>
+                onChange={setTeamScore}
+                options={Array.from({ length: 10 }, (_, idx) => {
+                  const n = String(idx + 1);
+                  return { value: n, label: `${n} / 10 (${t.questions.score.suffix})` };
+                })}
+              />
             </div>
 
             <div className="field-group">

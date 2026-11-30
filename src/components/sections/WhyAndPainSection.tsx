@@ -1,9 +1,29 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { CheckCircle2, ArrowRight } from "lucide-react";
+import {
+  CheckCircle2,
+  ArrowRight,
+  ArrowLeft,
+  ArrowDown,
+  Factory,
+  ShoppingBag,
+  Headphones,
+  Landmark,
+  TrendingDown,
+  MessageSquareOff,
+  PhoneMissed,
+  TimerOff,
+  FilterX,
+  UserPlus,
+  BarChart2,
+  BatteryLow,
+} from "lucide-react";
 import { localizePath, type Locale } from "@/config/i18n";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
+import { useFeatureFlags } from "@/hooks/useFeatureFlags";
 import { Reveal } from "@/components/ui/MotionPrimitives";
 import s from "./sections.module.scss";
 
@@ -15,6 +35,34 @@ interface WhyAndPainSectionProps {
   whyelems: Dictionary["whyelems"];
 }
 
+const INDUSTRY_ICONS = [Factory, ShoppingBag, Headphones, Landmark];
+const PAIN_ICONS = [
+  TrendingDown,
+  MessageSquareOff,
+  PhoneMissed,
+  TimerOff,
+  FilterX,
+  UserPlus,
+  BarChart2,
+  BatteryLow,
+];
+
+/**
+ * Desktop visual order for classic S-curve snake (1->2->3 / 6<-5<-4 / 7->8->9)
+ * while preserving clean semantic 1..9 DOM order for SEO and screen readers!
+ */
+const SNAKE_DESKTOP_ORDER: Record<number, number> = {
+  1: 1,
+  2: 2,
+  3: 3,
+  4: 6,
+  5: 5,
+  6: 4,
+  7: 7,
+  8: 8,
+  9: 9,
+};
+
 export function WhyAndPainSection({
   lang,
   why,
@@ -22,6 +70,8 @@ export function WhyAndPainSection({
   way,
   whyelems,
 }: WhyAndPainSectionProps) {
+  const { flags } = useFeatureFlags();
+
   return (
     <>
       {/* Who needs sales scripts */}
@@ -35,17 +85,20 @@ export function WhyAndPainSection({
           </Reveal>
 
           <div className={s.grid4}>
-            {why.cards.map((card, i) => (
-              <Reveal key={card.id} delay={i * 0.06}>
-                <div className={`card-surface ${s.iconCard}`}>
-                  <div className={s.iconBox}>
-                    <Image src={card.icon} alt={card.h} width={28} height={28} />
+            {why.cards.map((card, i) => {
+              const Icon = INDUSTRY_ICONS[i % INDUSTRY_ICONS.length];
+              return (
+                <Reveal key={card.id} delay={i * 0.06}>
+                  <div className={`card-surface ${s.iconCard}`}>
+                    <div className={s.iconBox}>
+                      <Icon size={25} color="#4ade80" strokeWidth={1.85} />
+                    </div>
+                    <h3>{card.h}</h3>
+                    <p>{card.p}</p>
                   </div>
-                  <h3>{card.h}</h3>
-                  <p>{card.p}</p>
-                </div>
-              </Reveal>
-            ))}
+                </Reveal>
+              );
+            })}
           </div>
 
           <div style={{ textAlign: "center", marginTop: "32px" }}>
@@ -67,21 +120,24 @@ export function WhyAndPainSection({
           </Reveal>
 
           <div className={s.painGrid}>
-            {whywe.cards.map((card, i) => (
-              <Reveal key={card.id} delay={i * 0.04}>
-                <div className={`card-surface ${s.painCard}`}>
-                  <div className={s.iconBox}>
-                    <Image src={card.icon} alt="" width={24} height={24} />
+            {whywe.cards.map((card, i) => {
+              const Icon = PAIN_ICONS[i % PAIN_ICONS.length];
+              return (
+                <Reveal key={card.id} delay={i * 0.04}>
+                  <div className={`card-surface ${s.painCard}`}>
+                    <div className={s.iconBox}>
+                      <Icon size={22} color="#5eead4" strokeWidth={1.85} />
+                    </div>
+                    <p>{card.h}</p>
                   </div>
-                  <p>{card.h}</p>
-                </div>
-              </Reveal>
-            ))}
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* Client Journey (9 unique steps, zero DOM duplication) */}
+      {/* Client Journey: supports BOTH Modern Cards AND Classic S-Curve Snake! */}
       <section className="section" id="way">
         <div className="container">
           <Reveal>
@@ -91,16 +147,55 @@ export function WhyAndPainSection({
             </div>
           </Reveal>
 
-          <div className={s.stepsGrid}>
-            {way.steps.map((step, i) => (
-              <Reveal key={step.id} delay={i * 0.04}>
-                <div className={`card-surface ${s.stepCard}`}>
-                  <span className={s.stepNum}>{String(step.id).padStart(2, "0")}</span>
-                  <p>{step.h}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          {flags.wayLayout === "snake" ? (
+            <div className={s.snakeGrid}>
+              {way.steps.map((step) => {
+                const n = step.id;
+                const isRow1Arrow = n === 1 || n === 2;
+                const isRow2LeftArrow = n === 4 || n === 5;
+                const isRow3Arrow = n === 7 || n === 8;
+                const isTurnDown = n === 3 || n === 6;
+
+                return (
+                  <div
+                    key={n}
+                    className={s.snakeNode}
+                    style={{ "--snake-order": SNAKE_DESKTOP_ORDER[n] ?? n } as React.CSSProperties}
+                  >
+                    <div className={s.snakeCircle}>{n}</div>
+                    <p className={s.snakeText}>{step.h}</p>
+
+                    {(isRow1Arrow || isRow3Arrow) && (
+                      <span className={`${s.snakeArrow} ${s.arrowRight}`} aria-hidden="true">
+                        <ArrowRight size={18} />
+                      </span>
+                    )}
+                    {isRow2LeftArrow && (
+                      <span className={`${s.snakeArrow} ${s.arrowLeft}`} aria-hidden="true">
+                        <ArrowLeft size={18} />
+                      </span>
+                    )}
+                    {isTurnDown && (
+                      <span className={`${s.snakeArrow} ${s.arrowDown}`} aria-hidden="true">
+                        <ArrowDown size={18} />
+                      </span>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            <div className={s.stepsGrid}>
+              {way.steps.map((step, i) => (
+                <Reveal key={step.id} delay={i * 0.04}>
+                  <div className={`card-surface ${s.stepCard}`}>
+                    <span className={s.stepNum}>{String(step.id).padStart(2, "0")}</span>
+                    <p>{step.h}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          )}
         </div>
       </section>
 

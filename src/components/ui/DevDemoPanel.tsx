@@ -3,24 +3,31 @@
 import React, { useState } from "react";
 import { SlidersHorizontal, X, RotateCcw, Sparkles } from "lucide-react";
 import { useFeatureFlags } from "@/hooks/useFeatureFlags";
-import type { BackgroundMode, FeatureFlags } from "@/config/features";
+import type {
+  BackgroundMode,
+  FeatureFlags,
+  FloatingContactMode,
+  VisualTheme,
+  WayLayout,
+} from "@/config/features";
 
 interface DevDemoPanelProps {
   enabled: boolean;
 }
 
-const TOGGLE_ITEMS: Array<{ key: keyof FeatureFlags; label: string; group: "services" | "experiments" }> = [
-  { key: "showServiceAiChatbots", label: "Блок: AI Чат-боты", group: "services" },
-  { key: "showServiceAiAnalytics", label: "Блок: AI Мовная аналитика", group: "services" },
-  { key: "showServiceLms", label: "Блок: LMS и Адаптация", group: "services" },
-  { key: "showServiceTraining", label: "Блок: Обучение", group: "services" },
-  { key: "showHeaderCta", label: "Кнопка CTA в шапке", group: "experiments" },
-  { key: "showClientLogos", label: "Полоса логотипов клиентов", group: "experiments" },
-  { key: "showCaseStudies", label: "Кейсы До/После", group: "experiments" },
-  { key: "showRoiCalculator", label: "Калькулятор ROI", group: "experiments" },
-  { key: "showFaq", label: "Блок FAQ", group: "experiments" },
-  { key: "showFloatingTelegram", label: "Плавающий Telegram", group: "experiments" },
-  { key: "enablePublicReviewForm", label: "Форма добавления отзыва", group: "experiments" },
+const TOGGLE_ITEMS: Array<{ key: keyof FeatureFlags; label: string }> = [
+  { key: "backgroundGlow", label: "Свечение под курсором" },
+  { key: "showEyebrowBadges", label: "Теги над заголовками" },
+  { key: "showServiceAiChatbots", label: "Блок: AI Чат-боты" },
+  { key: "showServiceAiAnalytics", label: "Блок: AI Мовная аналитика" },
+  { key: "showServiceLms", label: "Блок: LMS и Адаптация" },
+  { key: "showServiceTraining", label: "Блок: Обучение" },
+  { key: "showHeaderCta", label: "Кнопка CTA в шапке" },
+  { key: "showClientLogos", label: "Полоса клиентов" },
+  { key: "showCaseStudies", label: "Кейсы До/После" },
+  { key: "showRoiCalculator", label: "Калькулятор ROI" },
+  { key: "showFaq", label: "Блок FAQ" },
+  { key: "enablePublicReviewForm", label: "Кнопка «Оставить отзыв» в блоке" },
 ];
 
 export function DevDemoPanel({ enabled }: DevDemoPanelProps) {
@@ -35,6 +42,51 @@ export function DevDemoPanel({ enabled }: DevDemoPanelProps) {
     { value: "grid", label: "Сетка" },
     { value: "off", label: "Выкл" },
   ];
+
+  const themeModes: Array<{ value: VisualTheme; label: string }> = [
+    { value: "modern", label: "Новый стиль" },
+    { value: "classic", label: "Старый стиль" },
+  ];
+
+  const wayModes: Array<{ value: WayLayout; label: string }> = [
+    { value: "cards", label: "Карточки" },
+    { value: "snake", label: "Змейка" },
+  ];
+
+  const contactModes: Array<{ value: FloatingContactMode; label: string }> = [
+    { value: "multichat", label: "Мульти" },
+    { value: "telegram", label: "Telegram" },
+    { value: "off", label: "Выкл" },
+  ];
+
+  function applyThemePreset(theme: VisualTheme) {
+    setFlag("visualTheme", theme);
+    if (theme === "classic") {
+      setFlag("showEyebrowBadges", false);
+      setFlag("wayLayout", "snake");
+    } else {
+      setFlag("showEyebrowBadges", true);
+      setFlag("wayLayout", "cards");
+    }
+  }
+
+  const segBtnStyle = (active: boolean): React.CSSProperties => ({
+    padding: "7px 8px",
+    borderRadius: "8px",
+    fontSize: "12px",
+    fontWeight: 600,
+    border: active ? "1px solid #34d399" : "1px solid rgba(255,255,255,0.12)",
+    background: active ? "rgba(35, 128, 72, 0.35)" : "rgba(255,255,255,0.04)",
+    color: active ? "#ffffff" : "#a8b5cf",
+  });
+
+  const labelStyle: React.CSSProperties = {
+    fontSize: "11px",
+    fontWeight: 700,
+    color: "#8da2c6",
+    textTransform: "uppercase",
+    marginBottom: "6px",
+  };
 
   return (
     <div style={{ position: "fixed", bottom: "18px", left: "18px", zIndex: 1100 }}>
@@ -63,25 +115,20 @@ export function DevDemoPanel({ enabled }: DevDemoPanelProps) {
       ) : (
         <div
           style={{
-            width: "310px",
-            maxHeight: "76vh",
+            width: "328px",
+            maxHeight: "80vh",
             overflowY: "auto",
-            background: "rgba(7, 16, 42, 0.96)",
+            background: "rgba(7, 16, 42, 0.97)",
             border: "1px solid rgba(74, 222, 128, 0.35)",
             borderRadius: "16px",
             padding: "16px",
-            boxShadow: "0 20px 50px rgba(0, 0, 0, 0.6)",
+            boxShadow: "0 20px 50px rgba(0, 0, 0, 0.65)",
             backdropFilter: "blur(12px)",
+            display: "grid",
+            gap: "14px",
           }}
         >
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              marginBottom: "14px",
-            }}
-          >
+          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
             <div style={{ display: "flex", alignItems: "center", gap: "8px", fontWeight: 700, fontSize: "14px" }}>
               <Sparkles size={15} color="#4ade80" />
               <span>Панель демо (Dev)</span>
@@ -118,41 +165,77 @@ export function DevDemoPanel({ enabled }: DevDemoPanelProps) {
             </div>
           </div>
 
-          <div style={{ marginBottom: "14px" }}>
-            <div style={{ fontSize: "11px", fontWeight: 700, color: "#8da2c6", textTransform: "uppercase", marginBottom: "8px" }}>
-              Интерактивный фон
-            </div>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "6px" }}>
-              {bgModes.map((m) => {
-                const active = flags.backgroundMode === m.value;
-                return (
-                  <button
-                    key={m.value}
-                    type="button"
-                    onClick={() => setBackgroundMode(m.value)}
-                    style={{
-                      padding: "7px 8px",
-                      borderRadius: "8px",
-                      fontSize: "12px",
-                      fontWeight: 600,
-                      border: active
-                        ? "1px solid #34d399"
-                        : "1px solid rgba(255,255,255,0.12)",
-                      background: active ? "rgba(35, 128, 72, 0.35)" : "rgba(255,255,255,0.04)",
-                      color: active ? "#ffffff" : "#a8b5cf",
-                    }}
-                  >
-                    {m.label}
-                  </button>
-                );
-              })}
+          {/* Preset: Modern vs Classic style */}
+          <div>
+            <div style={labelStyle}>Стиль оформления блоков</div>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "6px" }}>
+              {themeModes.map((m) => (
+                <button
+                  key={m.value}
+                  type="button"
+                  onClick={() => applyThemePreset(m.value)}
+                  style={segBtnStyle(flags.visualTheme === m.value)}
+                >
+                  {m.label}
+                </button>
+              ))}
             </div>
           </div>
 
-          <div style={{ display: "grid", gap: "8px" }}>
-            <div style={{ fontSize: "11px", fontWeight: 700, color: "#8da2c6", textTransform: "uppercase" }}>
-              Переключатели блоков
+          {/* Way Layout */}
+          <div>
+            <div style={labelStyle}>«Шлях клієнта»</div>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "6px" }}>
+              {wayModes.map((m) => (
+                <button
+                  key={m.value}
+                  type="button"
+                  onClick={() => setFlag("wayLayout", m.value)}
+                  style={segBtnStyle(flags.wayLayout === m.value)}
+                >
+                  {m.label}
+                </button>
+              ))}
             </div>
+          </div>
+
+          {/* Interactive Background */}
+          <div>
+            <div style={labelStyle}>Интерактивный фон</div>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "6px" }}>
+              {bgModes.map((m) => (
+                <button
+                  key={m.value}
+                  type="button"
+                  onClick={() => setBackgroundMode(m.value)}
+                  style={segBtnStyle(flags.backgroundMode === m.value)}
+                >
+                  {m.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Floating Contact Button Mode */}
+          <div>
+            <div style={labelStyle}>Плавающая кнопка связи</div>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "6px" }}>
+              {contactModes.map((m) => (
+                <button
+                  key={m.value}
+                  type="button"
+                  onClick={() => setFlag("floatingContactMode", m.value)}
+                  style={segBtnStyle(flags.floatingContactMode === m.value)}
+                >
+                  {m.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Granular toggles */}
+          <div style={{ display: "grid", gap: "7px" }}>
+            <div style={labelStyle}>Тонкие переключатели</div>
             {TOGGLE_ITEMS.map((item) => {
               const checked = Boolean(flags[item.key]);
               return (
@@ -163,7 +246,7 @@ export function DevDemoPanel({ enabled }: DevDemoPanelProps) {
                     alignItems: "center",
                     justifyContent: "space-between",
                     gap: "10px",
-                    fontSize: "13px",
+                    fontSize: "12.5px",
                     color: checked ? "#f1f5f9" : "#7b8ba8",
                     padding: "6px 8px",
                     borderRadius: "8px",

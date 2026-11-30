@@ -157,6 +157,91 @@
   }
 }
 
+/* Classic S-Curve Snake Layout (1->2->3 / 6<-5<-4 / 7->8->9) */
+.snakeGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 36px 44px;
+  max-width: 1080px;
+  margin: 0 auto;
+
+  @media (max-width: 860px) {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+.snakeNode {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 20px 18px;
+  border-radius: 16px;
+  border: 1px dashed rgba(46, 168, 95, 0.34);
+  background: rgba(7, 17, 42, 0.45);
+  order: var(--snake-order, 0);
+
+  @media (max-width: 860px) {
+    order: 0 !important;
+    flex-direction: row;
+    text-align: left;
+    align-items: flex-start;
+  }
+}
+
+.snakeCircle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-bright));
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 8px 22px rgba(35, 128, 72, 0.35);
+}
+
+.snakeText {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.snakeArrow {
+  position: absolute;
+  color: #4ade80;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+
+  &.arrowRight {
+    right: -31px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  &.arrowLeft {
+    left: -31px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  &.arrowDown {
+    bottom: -27px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  @media (max-width: 860px) {
+    display: none;
+  }
+}
+
 .stepCard {
   padding: 22px;
   display: flex;

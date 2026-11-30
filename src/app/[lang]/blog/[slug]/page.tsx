@@ -15,6 +15,7 @@ import {
   resolveLegacyBlogId,
 } from "@/services";
 import { PortableTextRenderer } from "@/components/blog/PortableTextRenderer";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 import { SloganAndContactsSection } from "@/components/sections/SloganAndContactsSection";
 import s from "@/components/blog/blog.module.scss";
 
@@ -145,7 +146,7 @@ export default async function BlogArticlePage(props: {
 
           <div className={s.articleLayout}>
             <article className={s.articleMain}>
-              <span className="eyebrow">{post.category}</span>
+              <Eyebrow>{post.category}</Eyebrow>
               <h1>{post.title}</h1>
 
               <div className={s.postMeta} style={{ marginTop: 0, paddingTop: 0 }}>

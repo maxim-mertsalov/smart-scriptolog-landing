@@ -13,6 +13,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingTelegram } from "@/components/experiments/FloatingTelegram";
 import { DevDemoPanel } from "@/components/ui/DevDemoPanel";
+import { ThemeShell } from "@/components/ui/ThemeShell";
 import "@/styles/globals.scss";
 
 const montserrat = Montserrat({
@@ -81,12 +82,14 @@ export default async function LangLayout({
           allowLocalOverrides={siteConfig.enableDevPanel}
         >
           <MotionProvider>
-            <InteractiveBackground />
-            <Header lang={lang} t={d.header} />
-            <main>{children}</main>
-            <Footer lang={lang} t={d.footer} />
-            <FloatingTelegram label={d.floatingTelegram.label} />
-            <DevDemoPanel enabled={siteConfig.enableDevPanel} />
+            <ThemeShell>
+              <InteractiveBackground />
+              <Header lang={lang} t={d.header} />
+              <main>{children}</main>
+              <Footer lang={lang} t={d.footer} />
+              <FloatingTelegram label={d.floatingTelegram.label} />
+              <DevDemoPanel enabled={siteConfig.enableDevPanel} />
+            </ThemeShell>
           </MotionProvider>
         </FeatureFlagsProvider>
         {siteConfig.gaId && <GoogleAnalytics gaId={siteConfig.gaId} />}

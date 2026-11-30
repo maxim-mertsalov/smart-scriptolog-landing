@@ -9,13 +9,33 @@ interface SanityBlogPostRaw {
   _id: string;
   slug?: { current?: string };
   legacyId?: string;
-  category?: Partial<Record<Locale, string>>;
   coverImage?: { asset?: { _ref?: string; url?: string }; alt?: string };
   publishedAt?: string;
   _updatedAt?: string;
   publishedUk?: boolean;
   publishedRu?: boolean;
   publishedEn?: boolean;
+  // New flat-tab fields
+  titleUk?: string;
+  titleRu?: string;
+  titleEn?: string;
+  categoryUk?: string;
+  categoryRu?: string;
+  categoryEn?: string;
+  excerptUk?: string;
+  excerptRu?: string;
+  excerptEn?: string;
+  metaTitleUk?: string;
+  metaTitleRu?: string;
+  metaTitleEn?: string;
+  metaDescriptionUk?: string;
+  metaDescriptionRu?: string;
+  metaDescriptionEn?: string;
+  bodyUk?: PortableTextBlock[];
+  bodyRu?: PortableTextBlock[];
+  bodyEn?: PortableTextBlock[];
+  // Backwards-compatible nested fields
+  category?: Partial<Record<Locale, string>>;
   title?: Partial<Record<Locale, string>>;
   excerpt?: Partial<Record<Locale, string>>;
   metaTitle?: Partial<Record<Locale, string>>;
@@ -23,11 +43,47 @@ interface SanityBlogPostRaw {
   body?: Partial<Record<Locale, PortableTextBlock[]>>;
 }
 
+function pickTitle(raw: SanityBlogPostRaw, lang: Locale): string | undefined {
+  if (lang === "uk") return raw.titleUk || raw.title?.uk;
+  if (lang === "ru") return raw.titleRu || raw.title?.ru;
+  return raw.titleEn || raw.title?.en;
+}
+
+function pickCategory(raw: SanityBlogPostRaw, lang: Locale): string {
+  if (lang === "uk") return raw.categoryUk || raw.category?.uk || "Smart Scriptolog";
+  if (lang === "ru") return raw.categoryRu || raw.category?.ru || raw.categoryUk || "Smart Scriptolog";
+  return raw.categoryEn || raw.category?.en || raw.categoryUk || "Smart Scriptolog";
+}
+
+function pickExcerpt(raw: SanityBlogPostRaw, lang: Locale): string | undefined {
+  if (lang === "uk") return raw.excerptUk || raw.excerpt?.uk;
+  if (lang === "ru") return raw.excerptRu || raw.excerpt?.ru;
+  return raw.excerptEn || raw.excerpt?.en;
+}
+
+function pickMetaTitle(raw: SanityBlogPostRaw, lang: Locale): string | undefined {
+  if (lang === "uk") return raw.metaTitleUk || raw.metaTitle?.uk;
+  if (lang === "ru") return raw.metaTitleRu || raw.metaTitle?.ru;
+  return raw.metaTitleEn || raw.metaTitle?.en;
+}
+
+function pickMetaDesc(raw: SanityBlogPostRaw, lang: Locale): string | undefined {
+  if (lang === "uk") return raw.metaDescriptionUk || raw.metaDescription?.uk;
+  if (lang === "ru") return raw.metaDescriptionRu || raw.metaDescription?.ru;
+  return raw.metaDescriptionEn || raw.metaDescription?.en;
+}
+
+function pickBody(raw: SanityBlogPostRaw, lang: Locale): PortableTextBlock[] {
+  if (lang === "uk") return raw.bodyUk || raw.body?.uk || [];
+  if (lang === "ru") return raw.bodyRu || raw.body?.ru || [];
+  return raw.bodyEn || raw.body?.en || [];
+}
+
 function getAvailableLocales(raw: SanityBlogPostRaw): Locale[] {
   const list: Locale[] = [];
-  if (raw.publishedUk && raw.title?.uk) list.push("uk");
-  if (raw.publishedRu && raw.title?.ru) list.push("ru");
-  if (raw.publishedEn && raw.title?.en) list.push("en");
+  if (raw.publishedUk && pickTitle(raw, "uk")) list.push("uk");
+  if (raw.publishedRu && pickTitle(raw, "ru")) list.push("ru");
+  if (raw.publishedEn && pickTitle(raw, "en")) list.push("en");
   return list;
 }
 
@@ -80,14 +136,14 @@ function mapRawToDetail(raw: SanityBlogPostRaw, lang: Locale): BlogPostDetail | 
   const availableLocales = getAvailableLocales(raw);
   if (!availableLocales.includes(lang)) return null;
 
-  const title = raw.title?.[lang]?.trim();
+  const title = pickTitle(raw, lang)?.trim();
   const slug = raw.slug?.current?.trim();
   if (!title || !slug) return null;
 
-  const body = raw.body?.[lang] || [];
+  const body = pickBody(raw, lang);
   const plain = extractPlainText(body);
   const excerpt =
-    raw.excerpt?.[lang]?.trim() ||
+    pickExcerpt(raw, lang)?.trim() ||
     (plain.length > 165 ? `${plain.slice(0, 162).trimEnd()}…` : plain);
 
   return {
@@ -98,13 +154,13 @@ function mapRawToDetail(raw: SanityBlogPostRaw, lang: Locale): BlogPostDetail | 
     excerpt,
     coverImage: buildSanityImageUrl(raw.coverImage, 1200),
     coverAlt: raw.coverImage?.alt || title,
-    category: raw.category?.[lang] || raw.category?.uk || "Smart Scriptolog",
+    category: pickCategory(raw, lang),
     readingTimeMinutes: estimateReadingMinutes(body),
     publishedAt: raw.publishedAt || raw._updatedAt || new Date().toISOString(),
     updatedAt: raw._updatedAt || raw.publishedAt || new Date().toISOString(),
     availableLocales,
-    metaTitle: raw.metaTitle?.[lang],
-    metaDescription: raw.metaDescription?.[lang] || excerpt,
+    metaTitle: pickMetaTitle(raw, lang),
+    metaDescription: pickMetaDesc(raw, lang) || excerpt,
     body,
     headings: extractHeadings(body),
   };
@@ -114,18 +170,19 @@ const ALL_POSTS_QUERY = `*[_type == "blogPost"] | order(publishedAt desc){
   _id,
   slug,
   legacyId,
-  category,
   "coverImage": coverImage{ alt, asset->{ _ref, url } },
   publishedAt,
   _updatedAt,
   publishedUk,
   publishedRu,
   publishedEn,
-  title,
-  excerpt,
-  metaTitle,
-  metaDescription,
-  body
+  titleUk, titleRu, titleEn,
+  categoryUk, categoryRu, categoryEn,
+  excerptUk, excerptRu, excerptEn,
+  metaTitleUk, metaTitleRu, metaTitleEn,
+  metaDescriptionUk, metaDescriptionRu, metaDescriptionEn,
+  bodyUk, bodyRu, bodyEn,
+  category, title, excerpt, metaTitle, metaDescription, body
 }`;
 
 const fetchAllPostsForLocale = cache(async (lang: Locale): Promise<BlogPostDetail[]> => {
@@ -218,9 +275,6 @@ export const getBlogPostBySlug = cache(
   }
 );
 
-/**
- * Resolves old MongoDB `_id` URLs (e.g. `/blog/66a1b2c3...`) to their new SEO slug for 301 redirect.
- */
 export const resolveLegacyBlogId = cache(
   async (lang: Locale, possibleLegacyId: string): Promise<string | null> => {
     const all = await fetchAllPostsForLocale(lang);
@@ -241,9 +295,7 @@ export async function getRelatedBlogPosts(
   const others = all.filter((p) => p.slug !== currentSlug);
   const sameCat = others.filter((p) => p.category === category);
   const rest = others.filter((p) => p.category !== category);
-  return [...sameCat, ...rest]
-    .slice(0, limit)
-    .map(toBlogSummary);
+  return [...sameCat, ...rest].slice(0, limit).map(toBlogSummary);
 }
 
 export async function getAllPublishedSlugsForSitemap(): Promise<

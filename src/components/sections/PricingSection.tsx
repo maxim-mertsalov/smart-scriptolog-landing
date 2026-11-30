@@ -42,7 +42,10 @@ export function PricingSection({ lang, t, modalDict, plans }: PricingSectionProp
 
             return (
               <Reveal key={plan.id} delay={idx * 0.08}>
-                <div className={`${s.priceCard} ${plan.isPopular ? s.popular : ""}`}>
+                <div
+                  className={`${s.priceCard} ${plan.isPopular ? s.popular : ""}`}
+                  data-theme-surface="price-card"
+                >
                   {plan.isPopular && <span className={s.popularBadge}>{t.markBest}</span>}
 
                   <h3 style={{ fontSize: "22px", fontWeight: 700 }}>{plan.name}</h3>

@@ -161,6 +161,8 @@ export function LeaveReviewStandaloneForm({ lang, t }: LeaveReviewStandaloneForm
 
               {isError && errorMessage && (
                 <div
+                  role="alert"
+                  aria-live="polite"
                   style={{
                     display: "flex",
                     alignItems: "center",

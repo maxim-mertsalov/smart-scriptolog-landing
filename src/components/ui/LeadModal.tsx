@@ -178,6 +178,8 @@ export function LeadModal({
 
             {isError && errorMessage && (
               <div
+                role="alert"
+                aria-live="polite"
                 style={{
                   display: "flex",
                   alignItems: "center",

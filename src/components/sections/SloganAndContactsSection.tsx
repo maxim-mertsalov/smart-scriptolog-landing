@@ -1,0 +1,70 @@
+import React from "react";
+import Link from "next/link";
+import { ArrowRight, Phone, Mail } from "lucide-react";
+import { localizePath, type Locale } from "@/config/i18n";
+import type { Dictionary } from "@/lib/i18n/get-dictionary";
+import { Reveal } from "@/components/ui/MotionPrimitives";
+import s from "./sections.module.scss";
+
+interface SloganAndContactsSectionProps {
+  lang: Locale;
+  slogan: Dictionary["slogan"];
+  contacts: Dictionary["contacts"];
+  phoneDisplay: string;
+  phoneHref: string;
+  email: string;
+}
+
+export function SloganAndContactsSection({
+  lang,
+  slogan,
+  contacts,
+  phoneDisplay,
+  phoneHref,
+  email,
+}: SloganAndContactsSectionProps) {
+  return (
+    <>
+      <section className="section">
+        <div className="container">
+          <Reveal>
+            <div className={s.sloganBox}>
+              <h2>{slogan.h1}</h2>
+              <Link href={localizePath(lang, "/consultation")} className="btn btn-primary">
+                <span>{slogan.btn}</span>
+                <ArrowRight size={17} />
+              </Link>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="section" id="contacts" style={{ paddingTop: "24px" }}>
+        <div className="container">
+          <Reveal>
+            <div className="section-header" style={{ marginBottom: "32px" }}>
+              <h2>{contacts.h1}</h2>
+              <p>{contacts.subtitle}</p>
+            </div>
+          </Reveal>
+
+          <div className={s.contactsGrid}>
+            <a href={phoneHref} className={`card-surface ${s.contactCard}`}>
+              <div className={s.iconBox}>
+                <Phone size={22} color="#4ade80" strokeWidth={1.9} />
+              </div>
+              <span>{phoneDisplay}</span>
+            </a>
+
+            <a href={`mailto:${email}`} className={`card-surface ${s.contactCard}`}>
+              <div className={s.iconBox}>
+                <Mail size={22} color="#5eead4" strokeWidth={1.9} />
+              </div>
+              <span>{email}</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

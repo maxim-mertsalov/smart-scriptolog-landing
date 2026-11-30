@@ -1,0 +1,58 @@
+PROPRIETARY SOFTWARE LICENSE — ALL RIGHTS RESERVED
+
+Copyright (c) 2025-2026 Smart Scriptolog (Roman Slepintsev) & Max Mertsalov.
+All Rights Reserved.
+
+1. SCOPE & VIEW-ONLY PUBLIC ACCESS
+This repository and all of its contents — including, without limitation, source
+code, architecture, components, stylesheets, schemas, scripts, copy, graphics,
+trademarks, logos, and documentation (collectively, the "Materials") — are
+proprietary and confidential intellectual property of the copyright holder(s).
+
+The Materials are made publicly viewable on GitHub solely for inspection,
+transparency, and portfolio demonstration purposes. Public availability of this
+repository does NOT constitute an open-source license and grants NO rights
+beyond the minimal technical rights required by the GitHub Terms of Service
+(such as viewing the repository on GitHub).
+
+2. RESTRICTIONS
+Without prior express written permission from the copyright holder(s), you may
+NOT, in whole or in part, for either commercial or non-commercial purposes:
+
+  a) Copy, reproduce, duplicate, download for deployment, or mirror the
+     Materials;
+  b) Use, execute, host, deploy, or operate the Materials in any production,
+     staging, or personal environment;
+  c) Modify, adapt, translate, reverse-engineer, decompile, or create
+     derivative works based on the Materials;
+  d) Distribute, publish, display, transmit, sublicense, sell, rent, lease,
+     or transfer the Materials or any portion thereof to any third party;
+  e) Remove, obscure, or alter any copyright, trademark, branding ("Smart
+     Scriptolog", "s-script.site"), or proprietary notices;
+  f) Scrape, extract, or use the Materials to train, fine-tune, evaluate, or
+     build datasets for any artificial intelligence (AI) or machine learning
+     (ML) models or automated code-generation systems.
+
+3. TRADEMARKS & BRAND ASSETS
+"Smart Scriptolog", the Smart Scriptolog logo, domain "s-script.site", client
+case studies, testimonials, and visual brand assets are the exclusive property
+of Smart Scriptolog (Roman Slepintsev) and may not be used without written
+authorization.
+
+4. THIRD-PARTY OPEN-SOURCE DEPENDENCIES
+This project relies on third-party open-source packages listed in package.json
+(e.g., Next.js, React, Sanity, Lucide). Those third-party packages remain
+governed by their respective open-source licenses; nothing in this License
+restricts rights granted to you directly by those third-party licenses.
+
+5. NO WARRANTY & LIMITATION OF LIABILITY
+THE MATERIALS ARE VIEWABLE "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER(S) BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY
+ARISING FROM ANY UNAUTHORIZED USE OF THE MATERIALS.
+
+6. LICENSING INQUIRIES
+To request written permission or commercial licensing, please contact:
+  Website: https://s-script.site
+  Email:   smartscriptolog@gmail.com

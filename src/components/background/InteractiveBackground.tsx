@@ -22,6 +22,7 @@ interface Particle {
 export function InteractiveBackground() {
   const { flags } = useFeatureFlags();
   const mode = flags.backgroundMode;
+  const glowEnabled = flags.backgroundGlow;
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
@@ -102,8 +103,8 @@ export function InteractiveBackground() {
       const linkRadius = 155;
       const mouseRadius = 210;
 
-      // Soft ambient glow following pointer
-      if (pointer.active) {
+      // Soft ambient glow following pointer (separately toggleable via `backgroundGlow`)
+      if (glowEnabled && pointer.active) {
         const grad = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 260);
         grad.addColorStop(0, "rgba(46, 168, 95, 0.11)");
         grad.addColorStop(0.5, "rgba(56, 189, 248, 0.04)");
@@ -178,8 +179,8 @@ export function InteractiveBackground() {
       const spacing = isTouchOnly ? 56 : 48;
       const influence = 210;
 
-      // Cursor radial illumination
-      if (pointer.active) {
+      // Cursor radial illumination (separately toggleable via `backgroundGlow`)
+      if (glowEnabled && pointer.active) {
         const grad = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 320);
         grad.addColorStop(0, "rgba(46, 168, 95, 0.13)");
         grad.addColorStop(0.55, "rgba(56, 189, 248, 0.05)");
@@ -248,7 +249,7 @@ export function InteractiveBackground() {
       window.removeEventListener("pointerleave", onPointerLeave);
       window.removeEventListener("resize", onResize);
     };
-  }, [mode]);
+  }, [mode, glowEnabled]);
 
   if (mode === "off") return null;
 

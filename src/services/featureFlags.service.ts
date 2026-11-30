@@ -3,7 +3,11 @@ import { DEFAULT_FEATURE_FLAGS, type FeatureFlags } from "@/config/features";
 import { sanityFetch } from "@/lib/cms/sanityClient";
 
 const FEATURE_FLAGS_QUERY = `*[_type == "featureFlags"][0]{
+  visualTheme,
+  showEyebrowBadges,
+  wayLayout,
   backgroundMode,
+  backgroundGlow,
   showServiceAiChatbots,
   showServiceAiAnalytics,
   showServiceLms,
@@ -12,14 +16,14 @@ const FEATURE_FLAGS_QUERY = `*[_type == "featureFlags"][0]{
   showClientLogos,
   showCaseStudies,
   showFaq,
-  showFloatingTelegram,
+  floatingContactMode,
   showRoiCalculator,
   enablePublicReviewForm,
   announcementText
 }`;
 
 /**
- * Fetches real-time feature flags managed in Sanity Studio ("Управление фичами").
+ * Fetches real-time feature flags managed in Sanity Studio ("Управление сайтом и фичами").
  * Revalidates immediately on webhook call (`revalidateTag("featureFlags")`) or every 60s.
  */
 export const getFeatureFlags = cache(async (): Promise<FeatureFlags> => {
@@ -33,7 +37,12 @@ export const getFeatureFlags = cache(async (): Promise<FeatureFlags> => {
   }
 
   return {
+    visualTheme: remote.visualTheme ?? DEFAULT_FEATURE_FLAGS.visualTheme,
+    showEyebrowBadges:
+      remote.showEyebrowBadges ?? DEFAULT_FEATURE_FLAGS.showEyebrowBadges,
+    wayLayout: remote.wayLayout ?? DEFAULT_FEATURE_FLAGS.wayLayout,
     backgroundMode: remote.backgroundMode ?? DEFAULT_FEATURE_FLAGS.backgroundMode,
+    backgroundGlow: remote.backgroundGlow ?? DEFAULT_FEATURE_FLAGS.backgroundGlow,
     showServiceAiChatbots:
       remote.showServiceAiChatbots ?? DEFAULT_FEATURE_FLAGS.showServiceAiChatbots,
     showServiceAiAnalytics:
@@ -45,8 +54,8 @@ export const getFeatureFlags = cache(async (): Promise<FeatureFlags> => {
     showClientLogos: remote.showClientLogos ?? DEFAULT_FEATURE_FLAGS.showClientLogos,
     showCaseStudies: remote.showCaseStudies ?? DEFAULT_FEATURE_FLAGS.showCaseStudies,
     showFaq: remote.showFaq ?? DEFAULT_FEATURE_FLAGS.showFaq,
-    showFloatingTelegram:
-      remote.showFloatingTelegram ?? DEFAULT_FEATURE_FLAGS.showFloatingTelegram,
+    floatingContactMode:
+      remote.floatingContactMode ?? DEFAULT_FEATURE_FLAGS.floatingContactMode,
     showRoiCalculator: remote.showRoiCalculator ?? DEFAULT_FEATURE_FLAGS.showRoiCalculator,
     enablePublicReviewForm:
       remote.enablePublicReviewForm ?? DEFAULT_FEATURE_FLAGS.enablePublicReviewForm,

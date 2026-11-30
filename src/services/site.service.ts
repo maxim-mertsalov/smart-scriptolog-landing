@@ -1,4 +1,5 @@
 import { cache } from "react";
+import type { PortableTextBlock } from "@portabletext/react";
 import type { Locale } from "@/config/i18n";
 import type { LegalDocumentData, SiteSettingsData } from "@/types/cms";
 import { sanityFetch } from "@/lib/cms/sanityClient";
@@ -14,7 +15,16 @@ const SITE_SETTINGS_QUERY = `*[_type == "siteSettings"][0]{
   servicePrices
 }`;
 
-const LEGAL_DOC_QUERY = `*[_type == "legalDocument" && docType == $docType][0]{
+const LEGAL_DOC_QUERY = `*[_type == "legalDocument" && (docType == $docType || _id == $docId)][0]{
+  titleUk,
+  titleRu,
+  titleEn,
+  subtitleUk,
+  subtitleRu,
+  subtitleEn,
+  contentUk,
+  contentRu,
+  contentEn,
   title,
   subtitle,
   updatedAt,
@@ -22,6 +32,15 @@ const LEGAL_DOC_QUERY = `*[_type == "legalDocument" && docType == $docType][0]{
 }`;
 
 interface SanityLegalRaw {
+  titleUk?: string;
+  titleRu?: string;
+  titleEn?: string;
+  subtitleUk?: string;
+  subtitleRu?: string;
+  subtitleEn?: string;
+  contentUk?: PortableTextBlock[];
+  contentRu?: PortableTextBlock[];
+  contentEn?: PortableTextBlock[];
   title?: Partial<Record<Locale, string>>;
   subtitle?: Partial<Record<Locale, string>>;
   updatedAt?: string;
@@ -67,16 +86,37 @@ export const getSiteSettings = cache(async (): Promise<SiteSettingsData> => {
 export const getLegalDocument = cache(
   async (docType: "privacy" | "terms", lang: Locale): Promise<LegalDocumentData> => {
     const remote = await sanityFetch<SanityLegalRaw>(LEGAL_DOC_QUERY, {
-      params: { docType },
+      params: { docType, docId: `legal-${docType}` },
       tags: ["legal", `legal-${docType}`],
       revalidate: 3600,
     });
 
-    if (!remote || !remote.sections || remote.sections.length === 0) {
-      return getFallbackLegal(docType, lang);
+    const fallback = getFallbackLegal(docType, lang);
+    if (!remote) return fallback;
+
+    const flatTitle =
+      lang === "uk" ? remote.titleUk : lang === "ru" ? remote.titleRu : remote.titleEn;
+    const flatSubtitle =
+      lang === "uk" ? remote.subtitleUk : lang === "ru" ? remote.subtitleRu : remote.subtitleEn;
+    const flatContent =
+      lang === "uk" ? remote.contentUk : lang === "ru" ? remote.contentRu : remote.contentEn;
+
+    const hasContent = Array.isArray(flatContent) && flatContent.length > 0;
+    const hasFallbackUkContent = Array.isArray(remote.contentUk) && remote.contentUk.length > 0;
+
+    if (hasContent || hasFallbackUkContent) {
+      return {
+        title: flatTitle || remote.titleUk || fallback.title,
+        subtitle: flatSubtitle || remote.subtitleUk || fallback.subtitle,
+        updatedAt: remote.updatedAt || fallback.updatedAt,
+        content: hasContent ? flatContent : remote.contentUk,
+        sections: [],
+      };
     }
 
-    const fallback = getFallbackLegal(docType, lang);
+    if (!remote.sections || remote.sections.length === 0) {
+      return fallback;
+    }
 
     return {
       title: remote.title?.[lang] || remote.title?.uk || fallback.title,

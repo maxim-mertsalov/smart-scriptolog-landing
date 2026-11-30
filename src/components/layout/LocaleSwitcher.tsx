@@ -3,6 +3,7 @@
 import React from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { i18n, LOCALE_LABELS, localizePath, type Locale } from "@/config/i18n";
+import { CustomSelect } from "@/components/ui/CustomSelect";
 
 interface LocaleSwitcherProps {
   currentLocale: Locale;
@@ -28,28 +29,18 @@ export function LocaleSwitcher({ currentLocale }: LocaleSwitcherProps) {
     router.push(query ? `${targetPath}?${query}` : targetPath);
   }
 
+  const options = i18n.locales.map((loc) => ({
+    value: loc,
+    label: LOCALE_LABELS[loc],
+  }));
+
   return (
-    <select
-      aria-label="Select language"
+    <CustomSelect
+      ariaLabel="Select language"
       value={currentLocale}
-      onChange={(e) => handleChange(e.target.value as Locale)}
-      style={{
-        padding: "7px 26px 7px 10px",
-        borderRadius: "8px",
-        background: "rgba(35, 128, 72, 0.28)",
-        border: "1px solid rgba(46, 168, 95, 0.55)",
-        color: "#ffffff",
-        fontSize: "13px",
-        fontWeight: 600,
-        cursor: "pointer",
-        outline: "none",
-      }}
-    >
-      {i18n.locales.map((loc) => (
-        <option key={loc} value={loc} style={{ background: "#0a1636", color: "#fff" }}>
-          {LOCALE_LABELS[loc]}
-        </option>
-      ))}
-    </select>
+      options={options}
+      onChange={handleChange}
+      compact
+    />
   );
 }

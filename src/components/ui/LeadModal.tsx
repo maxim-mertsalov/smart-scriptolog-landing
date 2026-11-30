@@ -18,6 +18,19 @@ interface LeadModalProps {
   customNote?: string;
 }
 
+/**
+ * Splits "Training: 4 hours / online (240$)" into `{ label, price }`
+ * so the price renders cleanly on the right without ugly 2-line pill wrapping.
+ */
+function parseServiceLabel(raw?: string): { label: string; price?: string } {
+  if (!raw) return { label: "" };
+  const match = raw.match(/^(.*?)\s*\(([^()]+)\)\s*$/);
+  if (match) {
+    return { label: match[1].trim(), price: match[2].trim() };
+  }
+  return { label: raw };
+}
+
 export function LeadModal({
   open,
   onClose,
@@ -56,10 +69,12 @@ export function LeadModal({
     });
   }
 
+  const parsedService = parseServiceLabel(serviceOrPlan);
+
   return (
-    <Modal open={open} onClose={onClose} title={t.h3}>
+    <Modal open={open} onClose={onClose} title={t.h3} showTitleInHeader={!isSuccess}>
       {isSuccess ? (
-        <div style={{ textAlign: "center", padding: "16px 8px" }}>
+        <div style={{ textAlign: "center", padding: "12px 8px" }}>
           <CheckCircle2
             size={48}
             color="#34d399"
@@ -77,26 +92,49 @@ export function LeadModal({
         </div>
       ) : (
         <div>
-          <h3 style={{ fontSize: "22px", fontWeight: 700, marginBottom: "8px", paddingRight: "32px" }}>
-            {t.h3}
-          </h3>
-          {serviceOrPlan && (
+          {parsedService.label && (
             <div
               style={{
-                display: "inline-block",
-                padding: "4px 12px",
-                borderRadius: "999px",
-                background: "rgba(46, 168, 95, 0.18)",
-                border: "1px solid rgba(46, 168, 95, 0.4)",
-                color: "#6ee7b7",
-                fontSize: "13px",
-                fontWeight: 600,
-                marginBottom: "12px",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: "12px",
+                padding: "11px 14px",
+                borderRadius: "12px",
+                background: "rgba(46, 168, 95, 0.13)",
+                border: "1px solid rgba(46, 168, 95, 0.35)",
+                marginBottom: "14px",
               }}
             >
-              {serviceOrPlan}
+              <span
+                style={{
+                  fontSize: "13.5px",
+                  fontWeight: 600,
+                  color: "#e2f7ec",
+                  lineHeight: 1.4,
+                }}
+              >
+                {parsedService.label}
+              </span>
+              {parsedService.price && (
+                <span
+                  style={{
+                    flexShrink: 0,
+                    whiteSpace: "nowrap",
+                    padding: "4px 10px",
+                    borderRadius: "8px",
+                    background: "rgba(46, 168, 95, 0.28)",
+                    color: "#6ee7b7",
+                    fontSize: "13.5px",
+                    fontWeight: 800,
+                  }}
+                >
+                  {parsedService.price}
+                </span>
+              )}
             </div>
           )}
+
           <p style={{ color: "var(--text-secondary)", fontSize: "14px", marginBottom: "18px" }}>
             {customNote || t.desc}
           </p>

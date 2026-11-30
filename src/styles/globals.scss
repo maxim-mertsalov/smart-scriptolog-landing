@@ -220,6 +220,42 @@ img {
   }
 }
 
+/* ==========================================================
+   Classic Visual Theme Override (data-visual-theme="classic")
+   Clean, airy layout without heavy card fills — 100% extensible!
+   ========================================================== */
+[data-visual-theme="classic"] {
+  .card-surface {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+
+  [data-theme-surface="frame"] {
+    background: transparent !important;
+    border: none !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding-inline: 0 !important;
+  }
+
+  [data-theme-surface="subcard"] {
+    background: transparent !important;
+    border: none !important;
+    border-left: 2px solid rgba(46, 168, 95, 0.55) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  [data-theme-surface="price-card"] {
+    background: rgba(8, 18, 44, 0.4) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow: none !important;
+  }
+}
+
 /* Form controls */
 .field-group {
   display: flex;

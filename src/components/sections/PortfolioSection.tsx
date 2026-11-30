@@ -2,7 +2,15 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import { Play } from "lucide-react";
+import {
+  Play,
+  PhoneCall,
+  ClipboardCheck,
+  Handshake,
+  Users,
+  GraduationCap,
+  FileCode2,
+} from "lucide-react";
 import LiteYouTubeEmbed from "react-lite-youtube-embed";
 import "react-lite-youtube-embed/dist/LiteYouTubeEmbed.css";
 import type { Locale } from "@/config/i18n";
@@ -19,6 +27,15 @@ interface PortfolioSectionProps {
   metrics: PortfolioMetric[];
   youtubeVideoId: string;
 }
+
+const STAT_ICON_MAP = [
+  PhoneCall,
+  ClipboardCheck,
+  Handshake,
+  Users,
+  GraduationCap,
+  FileCode2,
+];
 
 export function PortfolioSection({
   lang,
@@ -38,7 +55,7 @@ export function PortfolioSection({
         </Reveal>
 
         <Reveal delay={0.08}>
-          <div className={s.portfolioCard}>
+          <div className={s.portfolioCard} data-theme-surface="frame">
             <div className={s.portfolioGrid}>
               <div className={s.founderPhoto}>
                 <Image
@@ -57,21 +74,37 @@ export function PortfolioSection({
                 <p className={s.founderBio}>{t.p2}</p>
 
                 <div className={s.statsGrid}>
-                  {metrics.map((metric) => (
-                    <div key={metric.id} className={s.statItem}>
-                      <Image src={metric.icon} alt="" width={32} height={32} />
-                      <div>
-                        <div className={s.statVal}>
-                          <AnimatedCounter value={metric.value} />+
+                  {metrics.map((metric, idx) => {
+                    const Icon = STAT_ICON_MAP[idx % STAT_ICON_MAP.length];
+                    return (
+                      <div key={metric.id} className={s.statItem} data-theme-surface="subcard">
+                        <div
+                          style={{
+                            width: "40px",
+                            height: "40px",
+                            borderRadius: "10px",
+                            background: "rgba(46, 168, 95, 0.14)",
+                            border: "1px solid rgba(46, 168, 95, 0.3)",
+                            display: "grid",
+                            placeItems: "center",
+                            flexShrink: 0,
+                          }}
+                        >
+                          <Icon size={20} color="#4ade80" strokeWidth={1.9} />
                         </div>
-                        <div className={s.statLabel}>
-                          {[metric.prefix[lang], metric.suffix[lang]]
-                            .filter(Boolean)
-                            .join(" ")}
+                        <div>
+                          <div className={s.statVal}>
+                            <AnimatedCounter value={metric.value} />+
+                          </div>
+                          <div className={s.statLabel}>
+                            {[metric.prefix[lang], metric.suffix[lang]]
+                              .filter(Boolean)
+                              .join(" ")}
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
 
                 <button
@@ -95,9 +128,10 @@ export function PortfolioSection({
         open={videoOpen}
         onClose={() => setVideoOpen(false)}
         title={t.btn}
-        maxWidth={820}
+        showTitleInHeader
+        maxWidth={840}
       >
-        <div style={{ marginTop: "12px", borderRadius: "12px", overflow: "hidden" }}>
+        <div style={{ borderRadius: "12px", overflow: "hidden" }}>
           <LiteYouTubeEmbed
             id={youtubeVideoId}
             title="Smart Scriptolog — Roman Slepintsev"

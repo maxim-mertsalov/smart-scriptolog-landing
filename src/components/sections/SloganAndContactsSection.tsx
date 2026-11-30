@@ -1,7 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Phone, Mail } from "lucide-react";
 import { localizePath, type Locale } from "@/config/i18n";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
 import { Reveal } from "@/components/ui/MotionPrimitives";
@@ -52,14 +51,14 @@ export function SloganAndContactsSection({
           <div className={s.contactsGrid}>
             <a href={phoneHref} className={`card-surface ${s.contactCard}`}>
               <div className={s.iconBox}>
-                <Image src="/icons/phone_call.svg" alt="" width={24} height={24} />
+                <Phone size={22} color="#4ade80" strokeWidth={1.9} />
               </div>
               <span>{phoneDisplay}</span>
             </a>
 
             <a href={`mailto:${email}`} className={`card-surface ${s.contactCard}`}>
               <div className={s.iconBox}>
-                <Image src="/icons/email.svg" alt="" width={24} height={24} />
+                <Mail size={22} color="#5eead4" strokeWidth={1.9} />
               </div>
               <span>{email}</span>
             </a>

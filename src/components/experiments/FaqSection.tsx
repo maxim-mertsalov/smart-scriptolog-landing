@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import type { Dictionary } from "@/lib/i18n/get-dictionary";
 import { useFeatureFlags } from "@/hooks/useFeatureFlags";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/MotionPrimitives";
 import s from "./experiments.module.scss";
 
@@ -18,7 +19,7 @@ export function FaqSection({ t }: { t: Dictionary["faq"] }) {
       <div className="container">
         <Reveal>
           <div className="section-header">
-            <span className="eyebrow">{t.eyebrow}</span>
+            <Eyebrow>{t.eyebrow}</Eyebrow>
             <h2>{t.title}</h2>
           </div>
         </Reveal>

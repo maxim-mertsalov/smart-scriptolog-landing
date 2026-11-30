@@ -18,6 +18,7 @@ import type { Dictionary } from "@/lib/i18n/get-dictionary";
 import type { ServicePricesConfig } from "@/types/cms";
 import { useFeatureFlags } from "@/hooks/useFeatureFlags";
 import { LeadModal } from "@/components/ui/LeadModal";
+import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/MotionPrimitives";
 import s from "./sections.module.scss";
 
@@ -71,13 +72,13 @@ export function NewServiceBlocks({
         <section className={s.serviceBlock} id="service-ai-chatbots">
           <div className="container">
             <Reveal>
-              <div className={s.serviceFrame}>
+              <div className={s.serviceFrame} data-theme-surface="frame">
                 <div className={s.serviceTopBar}>
                   <div>
-                    <span className="eyebrow">
+                    <Eyebrow>
                       <Bot size={14} />
                       <span>{t.aiChatbots.eyebrow}</span>
-                    </span>
+                    </Eyebrow>
                     <h2>{t.aiChatbots.title}</h2>
                     <p>{t.aiChatbots.subtitle}</p>
                   </div>
@@ -104,6 +105,7 @@ export function NewServiceBlocks({
                       <div
                         key={tier.id}
                         className={`${s.botCard} ${isFeatured ? s.featured : ""}`}
+                        data-theme-surface="subcard"
                       >
                         <div className={s.tierHeader}>
                           <span className={s.tierBadge}>{tier.badge}</span>
@@ -186,13 +188,13 @@ export function NewServiceBlocks({
         <section className={s.serviceBlock} id="service-ai-analytics">
           <div className="container">
             <Reveal>
-              <div className={s.serviceFrame}>
+              <div className={s.serviceFrame} data-theme-surface="frame">
                 <div className={s.serviceTopBar}>
                   <div>
-                    <span className="eyebrow">
+                    <Eyebrow>
                       <Sparkles size={14} />
                       <span>{t.aiAnalytics.eyebrow}</span>
-                    </span>
+                    </Eyebrow>
                     <h2>{t.aiAnalytics.title}</h2>
                     <p>{t.aiAnalytics.subtitle}</p>
                   </div>
@@ -224,7 +226,7 @@ export function NewServiceBlocks({
                             item.linkKey as keyof ServicePricesConfig["demoLinks"]
                           ];
                         return (
-                          <div key={item.id} className={s.moduleItem}>
+                          <div key={item.id} className={s.moduleItem} data-theme-surface="subcard">
                             <div>
                               <h3>{item.title}</h3>
                               <p>{item.description}</p>
@@ -244,7 +246,7 @@ export function NewServiceBlocks({
                     </div>
                   </div>
 
-                  <div className={s.benefitsPanel}>
+                  <div className={s.benefitsPanel} data-theme-surface="subcard">
                     <h3>{t.aiAnalytics.rightTitle}</h3>
                     {t.aiAnalytics.benefits.map((b) => (
                       <div key={b.title} className={s.benefitRow}>
@@ -274,13 +276,13 @@ export function NewServiceBlocks({
         <section className={s.serviceBlock} id="service-lms">
           <div className="container">
             <Reveal>
-              <div className={s.serviceFrame}>
+              <div className={s.serviceFrame} data-theme-surface="frame">
                 <div className={s.serviceTopBar}>
                   <div>
-                    <span className="eyebrow">
+                    <Eyebrow>
                       <BookOpen size={14} />
                       <span>{t.lms.eyebrow}</span>
-                    </span>
+                    </Eyebrow>
                     <h2>{t.lms.title}</h2>
                     <p>{t.lms.subtitle}</p>
                   </div>
@@ -307,7 +309,7 @@ export function NewServiceBlocks({
                     </h3>
                     <div className={s.lmsSteps}>
                       {t.lms.steps.map((step) => (
-                        <div key={step.num} className={s.lmsStep}>
+                        <div key={step.num} className={s.lmsStep} data-theme-surface="subcard">
                           <div className={s.lmsNum}>{step.num}</div>
                           <div>
                             <h3>{step.title}</h3>
@@ -318,7 +320,7 @@ export function NewServiceBlocks({
                     </div>
                   </div>
 
-                  <div className={s.benefitsPanel}>
+                  <div className={s.benefitsPanel} data-theme-surface="subcard">
                     <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
                       <Trophy size={20} color="#4ade80" />
                       <h3 style={{ margin: 0 }}>{t.lms.resultsTitle}</h3>
@@ -355,13 +357,13 @@ export function NewServiceBlocks({
         <section className={s.serviceBlock} id="service-training">
           <div className="container">
             <Reveal>
-              <div className={s.serviceFrame}>
+              <div className={s.serviceFrame} data-theme-surface="frame">
                 <div className={s.serviceTopBar}>
                   <div>
-                    <span className="eyebrow">
+                    <Eyebrow>
                       <GraduationCap size={14} />
                       <span>{t.training.eyebrow}</span>
-                    </span>
+                    </Eyebrow>
                     <h2>{t.training.title}</h2>
                     <p>{t.training.subtitle}</p>
                   </div>
@@ -420,7 +422,7 @@ export function NewServiceBlocks({
                             >
                           ] || "";
                         return (
-                          <div key={pkg.id} className={s.packageCard}>
+                          <div key={pkg.id} className={s.packageCard} data-theme-surface="subcard">
                             <div className={s.pkgPrice}>{pkgPrice}</div>
                             <div className={s.pkgDuration}>{pkg.duration}</div>
                             <p>{pkg.desc}</p>
@@ -442,7 +444,7 @@ export function NewServiceBlocks({
 
                   {/* Goals + Process + Result Sidebar */}
                   <div className={s.trainingSidebar}>
-                    <div className={s.sideCard}>
+                    <div className={s.sideCard} data-theme-surface="subcard">
                       <h3>{t.training.goalsTitle}</h3>
                       <ul className={s.checkList}>
                         {t.training.goals.map((g) => (
@@ -458,7 +460,7 @@ export function NewServiceBlocks({
                       </ul>
                     </div>
 
-                    <div className={s.sideCard}>
+                    <div className={s.sideCard} data-theme-surface="subcard">
                       <h3>{t.training.processTitle}</h3>
                       <ol
                         style={{

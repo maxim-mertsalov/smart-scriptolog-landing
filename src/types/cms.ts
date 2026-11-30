@@ -120,6 +120,7 @@ export interface LegalDocumentData {
   title: string;
   subtitle?: string;
   updatedAt?: string;
+  content?: PortableTextBlock[];
   sections: Array<{
     heading: string;
     paragraphs: string[];

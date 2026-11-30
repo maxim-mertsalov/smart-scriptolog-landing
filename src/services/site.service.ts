@@ -2,7 +2,7 @@ import { cache } from "react";
 import type { Locale } from "@/config/i18n";
 import type { LegalDocumentData, SiteSettingsData } from "@/types/cms";
 import { sanityFetch } from "@/lib/cms/sanityClient";
-import { FALLBACK_LEGAL, FALLBACK_SITE_SETTINGS } from "@/lib/cms/fallbacks";
+import { getFallbackLegal, FALLBACK_SITE_SETTINGS } from "@/lib/cms/fallbacks";
 
 const SITE_SETTINGS_QUERY = `*[_type == "siteSettings"][0]{
   youtubeVideoId,
@@ -73,10 +73,10 @@ export const getLegalDocument = cache(
     });
 
     if (!remote || !remote.sections || remote.sections.length === 0) {
-      return FALLBACK_LEGAL(docType, lang);
+      return getFallbackLegal(docType, lang);
     }
 
-    const fallback = FALLBACK_LEGAL(docType, lang);
+    const fallback = getFallbackLegal(docType, lang);
 
     return {
       title: remote.title?.[lang] || remote.title?.uk || fallback.title,

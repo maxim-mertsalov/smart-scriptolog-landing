@@ -97,17 +97,32 @@
   align-items: center;
   gap: 16px;
   margin-bottom: 32px;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+  }
 }
 
 .searchForm {
   display: flex;
   gap: 8px;
-  flex: 1;
+  flex: 1 1 280px;
   max-width: 380px;
+  min-width: 0;
+
+  @media (max-width: 768px) {
+    flex: none;
+    width: 100%;
+    max-width: 100%;
+    order: -1;
+  }
 
   input {
     width: 100%;
-    padding: 10px 14px;
+    min-width: 0;
+    padding: 11px 14px;
     border-radius: 10px;
     border: 1px solid rgba(255, 255, 255, 0.14);
     background: rgba(8, 18, 46, 0.85);

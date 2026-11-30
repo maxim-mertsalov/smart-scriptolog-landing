@@ -21,6 +21,7 @@ const TOGGLE_ITEMS: Array<{ key: keyof FeatureFlags; label: string }> = [
   { key: "showEyebrowBadges", label: "Теги над заголовками" },
   { key: "naturalHeadingSizes", label: "Современные размеры заголовков" },
   { key: "heroFocusMode", label: "Центрировать 1-й блок (Hero)" },
+  { key: "hideHeroImageOnMobile", label: "Скрывать фото в Hero на телефоне" },
   { key: "classicAccentLines", label: "Зелёные линии слева (старый стиль)" },
   { key: "floatingContactCompact", label: "Кнопка связи: только иконка" },
   { key: "showServiceAiChatbots", label: "Блок: AI Чат-боты" },

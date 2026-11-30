@@ -92,15 +92,16 @@ export function PortfolioSection({
                         >
                           <Icon size={20} color="#4ade80" strokeWidth={1.9} />
                         </div>
-                        <div>
+                        <div style={{ minWidth: 0 }}>
+                          {metric.prefix[lang] && (
+                            <div className={s.statPrefix}>{metric.prefix[lang]}</div>
+                          )}
                           <div className={s.statVal}>
                             <AnimatedCounter value={metric.value} />+
                           </div>
-                          <div className={s.statLabel}>
-                            {[metric.prefix[lang], metric.suffix[lang]]
-                              .filter(Boolean)
-                              .join(" ")}
-                          </div>
+                          {metric.suffix[lang] && (
+                            <div className={s.statLabel}>{metric.suffix[lang]}</div>
+                          )}
                         </div>
                       </div>
                     );

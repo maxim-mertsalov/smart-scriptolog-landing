@@ -299,6 +299,13 @@ img {
   }
 }
 
+/* Optional: Hide Hero photo on mobile viewports (<960px) */
+@media (max-width: 960px) {
+  [data-hide-hero-img-mobile="true"] [data-hero-visual="true"] {
+    display: none !important;
+  }
+}
+
 /* Form controls */
 .field-group {
   display: flex;

@@ -7,6 +7,7 @@ const FEATURE_FLAGS_QUERY = `*[_type == "featureFlags"][0]{
   showEyebrowBadges,
   naturalHeadingSizes,
   heroFocusMode,
+  hideHeroImageOnMobile,
   classicAccentLines,
   wayLayout,
   backgroundMode,
@@ -44,6 +45,8 @@ export const getFeatureFlags = cache(async (): Promise<FeatureFlags> => {
     naturalHeadingSizes:
       remote.naturalHeadingSizes ?? DEFAULT_FEATURE_FLAGS.naturalHeadingSizes,
     heroFocusMode: remote.heroFocusMode ?? DEFAULT_FEATURE_FLAGS.heroFocusMode,
+    hideHeroImageOnMobile:
+      remote.hideHeroImageOnMobile ?? DEFAULT_FEATURE_FLAGS.hideHeroImageOnMobile,
     classicAccentLines:
       remote.classicAccentLines ?? DEFAULT_FEATURE_FLAGS.classicAccentLines,
     wayLayout: remote.wayLayout ?? DEFAULT_FEATURE_FLAGS.wayLayout,

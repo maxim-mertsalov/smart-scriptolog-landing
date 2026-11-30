@@ -11,6 +11,7 @@ export function ThemeShell({ children }: { children: React.ReactNode }) {
       data-visual-theme={flags.visualTheme}
       data-heading-scale={flags.naturalHeadingSizes ? "modern" : "classic"}
       data-hero-focus={flags.heroFocusMode ? "true" : "false"}
+      data-hide-hero-img-mobile={flags.hideHeroImageOnMobile ? "true" : "false"}
       data-classic-lines={flags.classicAccentLines ? "true" : "false"}
     >
       {children}

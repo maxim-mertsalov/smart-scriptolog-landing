@@ -151,6 +151,23 @@ export interface GetBlogPostsOptions {
   query?: string;
 }
 
+function toBlogSummary(post: BlogPostDetail): BlogPostSummary {
+  return {
+    id: post.id,
+    slug: post.slug,
+    legacyId: post.legacyId,
+    title: post.title,
+    excerpt: post.excerpt,
+    coverImage: post.coverImage,
+    coverAlt: post.coverAlt,
+    category: post.category,
+    readingTimeMinutes: post.readingTimeMinutes,
+    publishedAt: post.publishedAt,
+    updatedAt: post.updatedAt,
+    availableLocales: post.availableLocales,
+  };
+}
+
 export async function getBlogPosts({
   lang,
   page = 1,
@@ -182,7 +199,7 @@ export async function getBlogPosts({
 
   const items: BlogPostSummary[] = filtered
     .slice(start, start + pageSize)
-    .map(({ body: _b, headings: _h, metaTitle: _mt, metaDescription: _md, ...summary }) => summary);
+    .map(toBlogSummary);
 
   return {
     items,
@@ -226,7 +243,7 @@ export async function getRelatedBlogPosts(
   const rest = others.filter((p) => p.category !== category);
   return [...sameCat, ...rest]
     .slice(0, limit)
-    .map(({ body: _b, headings: _h, metaTitle: _mt, metaDescription: _md, ...summary }) => summary);
+    .map(toBlogSummary);
 }
 
 export async function getAllPublishedSlugsForSitemap(): Promise<

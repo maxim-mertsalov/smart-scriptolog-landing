@@ -64,7 +64,9 @@
 }
 
 .headerCta {
-  padding: 9px 16px !important;
+  height: 38px !important;
+  padding: 0 16px !important;
+  border-radius: 9px !important;
   font-size: 13px !important;
 
   @media (max-width: 640px) {
@@ -170,16 +172,18 @@
 .socialBtn {
   width: 42px;
   height: 42px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  color: #cbd5e1;
   display: grid;
   place-items: center;
-  transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+  transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
 
   &:hover {
     transform: translateY(-2px);
     border-color: var(--accent-bright);
-    background: rgba(46, 168, 95, 0.16);
+    background: rgba(46, 168, 95, 0.18);
+    color: #4ade80;
   }
 }

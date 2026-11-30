@@ -66,11 +66,11 @@ export function FloatingTelegram({ label }: { label: string }) {
         target="_blank"
         rel="noopener noreferrer"
         aria-label={label}
-        className={s.floatingTg}
+        className={`${s.floatingTg} ${flags.floatingContactCompact ? s.compactFab : ""}`}
         onClick={() => trackEvent("contact_fab_click", { channel: "telegram" })}
       >
-        <Send size={18} />
-        <span>{label}</span>
+        <Send size={20} />
+        {!flags.floatingContactCompact && <span>{label}</span>}
       </a>
     );
   }
@@ -110,11 +110,11 @@ export function FloatingTelegram({ label }: { label: string }) {
         type="button"
         aria-label={label}
         aria-expanded={open}
-        className={s.multichatTrigger}
+        className={`${s.multichatTrigger} ${flags.floatingContactCompact || open ? s.compactFab : ""}`}
         onClick={() => setOpen((prev) => !prev)}
       >
-        {open ? <X size={20} /> : <MessageCircle size={20} />}
-        <span>{open ? "×" : label}</span>
+        {open ? <X size={22} /> : <MessageCircle size={22} />}
+        {!open && !flags.floatingContactCompact && <span>{label}</span>}
       </button>
     </div>
   );

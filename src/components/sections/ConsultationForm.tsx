@@ -188,8 +188,15 @@ export function ConsultationForm({ lang, t }: ConsultationFormProps) {
             </div>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "16px" }}>
-            <div className="field-group">
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+              gap: "16px",
+              alignItems: "end",
+            }}
+          >
+            <div className="field-group" style={{ height: "100%", justifyContent: "space-between" }}>
               <label htmlFor="cons-score">{t.questions.score.label}</label>
               <CustomSelect
                 id="cons-score"
@@ -202,7 +209,7 @@ export function ConsultationForm({ lang, t }: ConsultationFormProps) {
               />
             </div>
 
-            <div className="field-group">
+            <div className="field-group" style={{ height: "100%", justifyContent: "space-between" }}>
               <label htmlFor="cons-time">{t.questions.time.label}</label>
               <input
                 id="cons-time"

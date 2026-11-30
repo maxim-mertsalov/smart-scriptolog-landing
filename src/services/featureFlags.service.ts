@@ -5,9 +5,13 @@ import { sanityFetch } from "@/lib/cms/sanityClient";
 const FEATURE_FLAGS_QUERY = `*[_type == "featureFlags"][0]{
   visualTheme,
   showEyebrowBadges,
+  naturalHeadingSizes,
+  heroFocusMode,
+  classicAccentLines,
   wayLayout,
   backgroundMode,
   backgroundGlow,
+  backgroundScrollsWithPage,
   showServiceAiChatbots,
   showServiceAiAnalytics,
   showServiceLms,
@@ -17,15 +21,12 @@ const FEATURE_FLAGS_QUERY = `*[_type == "featureFlags"][0]{
   showCaseStudies,
   showFaq,
   floatingContactMode,
+  floatingContactCompact,
   showRoiCalculator,
   enablePublicReviewForm,
   announcementText
 }`;
 
-/**
- * Fetches real-time feature flags managed in Sanity Studio ("Управление сайтом и фичами").
- * Revalidates immediately on webhook call (`revalidateTag("featureFlags")`) or every 60s.
- */
 export const getFeatureFlags = cache(async (): Promise<FeatureFlags> => {
   const remote = await sanityFetch<Partial<FeatureFlags>>(FEATURE_FLAGS_QUERY, {
     tags: ["featureFlags"],
@@ -40,9 +41,17 @@ export const getFeatureFlags = cache(async (): Promise<FeatureFlags> => {
     visualTheme: remote.visualTheme ?? DEFAULT_FEATURE_FLAGS.visualTheme,
     showEyebrowBadges:
       remote.showEyebrowBadges ?? DEFAULT_FEATURE_FLAGS.showEyebrowBadges,
+    naturalHeadingSizes:
+      remote.naturalHeadingSizes ?? DEFAULT_FEATURE_FLAGS.naturalHeadingSizes,
+    heroFocusMode: remote.heroFocusMode ?? DEFAULT_FEATURE_FLAGS.heroFocusMode,
+    classicAccentLines:
+      remote.classicAccentLines ?? DEFAULT_FEATURE_FLAGS.classicAccentLines,
     wayLayout: remote.wayLayout ?? DEFAULT_FEATURE_FLAGS.wayLayout,
     backgroundMode: remote.backgroundMode ?? DEFAULT_FEATURE_FLAGS.backgroundMode,
     backgroundGlow: remote.backgroundGlow ?? DEFAULT_FEATURE_FLAGS.backgroundGlow,
+    backgroundScrollsWithPage:
+      remote.backgroundScrollsWithPage ??
+      DEFAULT_FEATURE_FLAGS.backgroundScrollsWithPage,
     showServiceAiChatbots:
       remote.showServiceAiChatbots ?? DEFAULT_FEATURE_FLAGS.showServiceAiChatbots,
     showServiceAiAnalytics:
@@ -56,6 +65,8 @@ export const getFeatureFlags = cache(async (): Promise<FeatureFlags> => {
     showFaq: remote.showFaq ?? DEFAULT_FEATURE_FLAGS.showFaq,
     floatingContactMode:
       remote.floatingContactMode ?? DEFAULT_FEATURE_FLAGS.floatingContactMode,
+    floatingContactCompact:
+      remote.floatingContactCompact ?? DEFAULT_FEATURE_FLAGS.floatingContactCompact,
     showRoiCalculator: remote.showRoiCalculator ?? DEFAULT_FEATURE_FLAGS.showRoiCalculator,
     enablePublicReviewForm:
       remote.enablePublicReviewForm ?? DEFAULT_FEATURE_FLAGS.enablePublicReviewForm,

@@ -31,9 +31,19 @@ export function CustomSelect<T extends string = string>({
   compact = false,
 }: CustomSelectProps<T>) {
   const [open, setOpen] = useState(false);
+  const [openUpward, setOpenUpward] = useState(false);
   const rootRef = useRef<HTMLDivElement | null>(null);
 
   const activeOption = options.find((opt) => opt.value === value) || options[0];
+
+  function toggleOpen() {
+    if (!open && rootRef.current) {
+      const rect = rootRef.current.getBoundingClientRect();
+      const spaceBelow = window.innerHeight - rect.bottom;
+      setOpenUpward(spaceBelow < 270 && rect.top > spaceBelow);
+    }
+    setOpen((prev) => !prev);
+  }
 
   useEffect(() => {
     if (!open) return;
@@ -62,14 +72,14 @@ export function CustomSelect<T extends string = string>({
         aria-haspopup="listbox"
         aria-expanded={open}
         className={`${s.trigger} ${compact ? s.compactTrigger : ""} ${open ? s.open : ""}`}
-        onClick={() => setOpen((prev) => !prev)}
+        onClick={toggleOpen}
       >
         <span>{activeOption?.label}</span>
         <ChevronDown size={compact ? 14 : 16} className={`${s.chevron} ${open ? s.rotated : ""}`} />
       </button>
 
       {open && (
-        <ul role="listbox" className={s.menu}>
+        <ul role="listbox" className={`${s.menu} ${openUpward ? s.menuUp : ""}`}>
           {options.map((opt) => {
             const selected = opt.value === value;
             return (
